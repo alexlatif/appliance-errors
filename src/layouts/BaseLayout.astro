@@ -193,6 +193,7 @@ const ADSENSE_CLIENT = 'ca-pub-9323140183656137'; // hardcoded — must appear o
         <a href="/about/" class="hover:text-white">About</a>
         <a href="/contact/" class="hover:text-white">Contact</a>
         <a href="/privacy/" class="hover:text-white">Privacy</a>
+        {import.meta.env.PUBLIC_APPLIANCE_POSTHOG_KEY && <a href="/privacy/#guide-statistics" class="hover:text-white">Guide analytics settings</a>}
         <a href="/terms/" class="hover:text-white">Terms</a>
       </div>
       © {new Date().getFullYear()} ApplianceErrors.com · For informational purposes only · Always unplug before servicing

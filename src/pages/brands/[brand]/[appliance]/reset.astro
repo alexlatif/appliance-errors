@@ -6,12 +6,7 @@ import proceduresData from '../../../../data/procedures.json';
 import { getBrand, getApplianceType, getCodesByBrandAndAppliance, slugifyCode } from '../../../../utils/data';
 import { breadcrumbSchema, faqListSchema } from '../../../../utils/schema';
 
-interface Procedure {
-  brand: string; appliance: string;
-  diagnostic: { summary: string; steps: string[]; notes: string };
-  reset: { summary: string; steps: string[]; notes: string };
-  faqs: { q: string; a: string }[];
-}
+type Procedure = (typeof proceduresData.procedures)[number];
 
 export async function getStaticPaths() {
   const procs = (proceduresData as { procedures: Procedure[] }).procedures;
@@ -29,8 +24,10 @@ const codes = getCodesByBrandAndAppliance(proc.brand, proc.appliance);
 // Codes whose reset instructions are most searched (high severity first)
 const commonCodes = codes.slice(0, 8);
 
-const title = `How to Reset a ${brand.name} ${appName} (Clear Error Codes)`;
-const description = `Step-by-step instructions to reset a ${brand.name} ${appName.toLowerCase()} and clear error codes. ${proc.reset.summary}`.slice(0, 158);
+const guide = proc.reset;
+const faqs = guide.faqs ?? proc.faqs;
+const title = guide.title ?? `How to Reset a ${brand.name} ${appName} (Clear Error Codes)`;
+const description = guide.description ?? `Step-by-step instructions to reset a ${brand.name} ${appName.toLowerCase()} and clear error codes. ${proc.reset.summary}`.slice(0, 158);
 
 const schemas = [
   breadcrumbSchema([
@@ -40,7 +37,7 @@ const schemas = [
     { name: `${appName} Errors`, url: `/brands/${proc.brand}/${proc.appliance}/` },
     { name: 'Reset Guide', url: `/brands/${proc.brand}/${proc.appliance}/reset/` },
   ]),
-  faqListSchema(proc.faqs),
+  faqListSchema(faqs),
 ];
 ---
 
@@ -54,9 +51,7 @@ const schemas = [
       { label: 'Reset Guide' }
     ]} />
 
-    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-4">
-      How to Reset a {brand.name} {appName}
-    </h1>
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-4">{guide.heading ?? `How to Reset a ${brand.name} ${appName}`}</h1>
 
     <!-- Answer-first summary (AEO) -->
     <div class="bg-brand-50 border-2 border-brand-200 rounded-xl p-5 mb-8">
@@ -78,6 +73,9 @@ const schemas = [
       <div class="mt-6 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 text-sm text-amber-800">
         💡 <strong>Good to know:</strong> {proc.reset.notes}
       </div>
+      {guide.sources && <ul class="mt-4 space-y-2">
+        {guide.sources.map(([label, url]) => <li><a href={url} class="text-brand-600 underline">{label}</a></li>)}
+      </ul>}
     </section>
 
     <section class="mb-10">
@@ -105,7 +103,7 @@ const schemas = [
     <section class="mb-10">
       <h2 class="text-2xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
       <div class="space-y-4">
-        {proc.faqs.map(faq => (
+        {faqs.map(faq => (
           <details class="border border-gray-200 rounded-xl overflow-hidden group">
             <summary class="px-5 py-4 cursor-pointer font-semibold text-gray-800 hover:bg-gray-50 list-none flex justify-between items-center">
               {faq.q}

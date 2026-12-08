@@ -3,15 +3,32 @@
     {
       "brand": "samsung", "appliance": "washer",
       "diagnostic": {
-        "summary": "Samsung washers display error codes automatically on the front panel when a fault occurs. Calibration mode and the SmartThings app provide deeper diagnostics.",
+        "title": "Samsung Washer Diagnostics: Smart Install or Smart Care?",
+        "description": "Choose the Samsung washer check that matches your panel. Read an existing code, find Smart Install for your loader type or identify a Smart Care button.",
+        "heading": "Which diagnostic check does your Samsung washer need?",
+        "summary": "If the washer already shows a code, record it and look up its meaning. Samsung reserves Smart Install for checking a washer that has no code on display. A Smart Care button identifies a separate feature for reading information from the display.",
         "steps": [
-          "Read the current code directly from the display — Samsung washers show active faults without entering any special mode.",
-          "Run Calibration Mode after moving the machine or replacing parts: with the washer on and empty, hold Temp. and Delay End together for about 3 seconds until 'Cb' appears, then press Start. The drum runs empty for 2–3 minutes and shuts off when done.",
-          "For models with SmartThings (most 2018+ units), open the app and run the washer self-check — it reports fault history in plain English, which is the easiest way to see intermittent codes.",
-          "On many models, pressing and holding the Start/Pause button right after a cycle aborts will re-display the last error code.",
-          "Exact service-mode button combinations vary by model series. The tech sheet (inside the lower front panel or taped behind the top lid on top-loaders) lists the sequence for your specific model."
+          "If a code is visible, copy it and use the Samsung washer code list below. Samsung advises skipping Smart Install in this situation.",
+          "For a washer without a displayed fault, open the Smart Install guide and choose the front-load or top-load section. Empty the drum and check that the controls in the instructions match your panel.",
+          "If your panel has a Smart Care button or label, use Samsung’s Smart Care instructions for your model. If the controls differ, check the instructions for your exact model before continuing."
         ],
-        "notes": "Samsung service mode (fast-track test) is model-specific and intended for technicians. For DIY troubleshooting, the displayed code plus the SmartThings self-check covers nearly every case."
+        "notes": "Smart Install checks include filling, spinning and draining. Keep the drum empty and use the instructions for your washer type.",
+        "sources": [
+          [
+            "Samsung Smart Install for front- and top-load washers",
+            "https://www.samsung.com/us/support/answer/ANS10004796/"
+          ],
+          [
+            "Samsung Smart Care compatibility and instructions",
+            "https://www.samsung.com/us/support/answer/ANS10004808/"
+          ]
+        ],
+        "faqs": [
+          {
+            "q": "Should I run Smart Install when the washer already shows an error?",
+            "a": "Samsung recommends looking up the displayed code directly. Smart Install is for checking whether an error is present."
+          }
+        ]
       },
       "reset": {
         "summary": "Most Samsung washer error codes clear with a power reset. The code returns immediately if the underlying fault is still present.",
@@ -367,14 +384,32 @@
     {
       "brand": "ge", "appliance": "washer",
       "diagnostic": {
-        "summary": "GE front-load washers display E-codes and have a service mode entered from the control panel; top-load models use light patterns or on-display codes.",
+        "title": "GE Washer Diagnostic Mode by Model and Control Panel",
+        "description": "Find the correct GE washer manual, including GTW750CSL1WS, and look up a displayed fault code before attempting a model-specific service test.",
+        "heading": "GE washer diagnostics for your model",
+        "summary": "Start with the model number and the exact code or flashing lights on the panel. GE provides a model-specific manual for the GTW750CSL1WS. A service test requires the instructions for that exact control.",
         "steps": [
-          "Read the E-code from the display on front-load models (E64, E61…).",
-          "GE front-load service mode: the entry sequence is model-specific (typically a press-and-hold of two buttons at power-on) and is printed on the tech sheet — located in a pouch inside the lower front service panel or behind the control console.",
-          "In service mode the display shows stored fault history (most recent first) and allows component actuation tests.",
-          "For drain-class codes, the drain pump filter behind the lower front panel is the first stop — same as every front-loader."
+          "Copy the full model number from the appliance label, including the letters and digits at the end.",
+          "For a GTW750CSL1WS, open the GE model page below and select the owner’s manual. For a different model, search GE’s manual library using the full number.",
+          "If the panel already displays a code, record it before clearing the display. Use the code list below and check the meaning against your model manual."
         ],
-        "notes": "GE washers also support diagnostics through the SmartHQ app on connected models, which reads fault history without entering service mode."
+        "notes": "If the manual does not describe a diagnostic test for the owner, give GE service the model number, panel indicators and symptoms.",
+        "sources": [
+          [
+            "GE GTW750CSL1WS model and manual",
+            "https://www.geapplianceparts.com/store/parts/assembly/GTW750CSL1WS"
+          ],
+          [
+            "GE model manual lookup",
+            "https://www.geappliances.com/ge/service-and-support/literature.htm"
+          ]
+        ],
+        "faqs": [
+          {
+            "q": "Which instructions apply to my GE washer?",
+            "a": "Use the complete model number to select the manual. A similar-looking dial or model prefix is insufficient to identify a service sequence."
+          }
+        ]
       },
       "reset": {
         "summary": "Power-cycle for 60 seconds; GE controls reboot cleanly and re-display real faults on the next cycle.",
@@ -403,13 +438,28 @@
         "notes": "HO is not an error — it means the unit is pausing to heat water. Long HO times usually mean the inlet water is too cold or the heater is weak."
       },
       "reset": {
-        "summary": "Cancel first, then breaker power-cycle for 60 seconds.",
+        "title": "GE Dishwasher Reset: Start/Reset Light and Beeping",
+        "description": "Identify a blinking Start/Reset light or a regular beep, check the door and follow GE’s reset guidance for your dishwasher panel.",
+        "heading": "How to reset a GE dishwasher with a Start/Reset pad",
+        "summary": "A blinking Start or Start/Reset light can mean the dishwasher is already shutting down. GE gives a 75–90 second range for this indicator. A regular beep after the door opens during a cycle calls for a different action.",
         "steps": [
-          "Press Start/Reset (or Cancel) and let the unit pump out for 2 minutes.",
-          "If the code persists, switch the breaker off for 60 seconds and restore.",
-          "Run a 1-hour wash to confirm."
+          "For a beep every 30 or 60 seconds during a cycle, check that the door has latched. Close it to let the cycle resume.",
+          "If Start or Start/Reset is already blinking after a reset, let the shutdown finish. The light can blink for up to 90 seconds.",
+          "For other blinking or beeping on a panel marked Start/Reset, GE advises pressing that pad and waiting two minutes. Use the model manual if your panel has different controls."
         ],
-        "notes": "FL flood codes require the base pan to dry before they clear, just like other brands' leak sensors."
+        "notes": "Record a fault code that returns after a reset. GE recommends service if the blinking or beeping persists after its model-specific checks.",
+        "sources": [
+          [
+            "GE guide to blinking lights, beeps and resets",
+            "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17380"
+          ]
+        ],
+        "faqs": [
+          {
+            "q": "Why is the Start/Reset light still blinking?",
+            "a": "The dishwasher may still be turning off. GE lists a shutdown indicator period of 75 to 90 seconds, depending on the model."
+          }
+        ]
       },
       "faqs": [
         { "q": "What does HO mean on a GE dishwasher?", "a": "Heating delay — the dishwasher is waiting for water to reach temperature. It is status, not a fault. If cycles run hours long, check inlet water temperature (should be ~120°F) and the heater." }

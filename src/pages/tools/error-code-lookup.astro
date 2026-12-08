@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
 import { brands, applianceTypes, totalCodeCount } from '../../utils/data';
+import { modelIndex } from '../../utils/model-search';
 import { breadcrumbSchema } from '../../utils/schema';
 
 const title = `Appliance Error Code Lookup Tool — ${totalCodeCount()}+ Codes | ApplianceErrors.com`;
@@ -57,7 +58,7 @@ const schemas = [
           </select>
         </div>
         <div>
-          <label for="lf-code" class="block text-sm font-semibold text-gray-700 mb-1">Error code</label>
+          <label for="lf-code" class="block text-sm font-semibold text-gray-700 mb-1">Error code or model number</label>
           <input id="lf-code" type="search" placeholder="e.g. 4C, F21, E15…" autocomplete="off" autocorrect="off"
                  class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white text-gray-800 focus:outline-none focus:border-brand-500" />
         </div>
@@ -66,16 +67,19 @@ const schemas = [
 
     <!-- Results -->
     <div id="lf-summary" class="text-sm text-gray-500 mb-3"></div>
-    <div id="lf-results" class="space-y-2"></div>
+    <div id="lf-results" data-models={JSON.stringify(modelIndex)} class="space-y-2"></div>
     <div id="lf-empty" class="hidden text-center py-12 text-gray-500">
-      <p class="text-lg mb-2">No codes match those filters.</p>
+      <p class="text-lg mb-2">No matching code or supported model.</p>
       <p class="text-sm">Try clearing the code field, or <a href="/brands/" class="text-brand-600 hover:underline">browse by brand</a> —
         your code may be listed under an alias.</p>
     </div>
   </div>
 
   <script>
-    type Entry = { b: string; bs: string; a: string; as: string; c: string; m: string; sev: string; u: string };
+    import { guideAction } from '../../scripts/guide-action';
+    let count = 0;
+    let lastQuery: string | undefined;
+    type Entry = { model?: boolean; aliases?: string[]; b: string; bs: string; a: string; as: string; c: string; m: string; sev: string; u: string };
     let index: Entry[] = [];
     const sevBadge: Record<string, string> = {
       low: '<span class="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700">Low</span>',
@@ -94,9 +98,10 @@ const schemas = [
       const summary = document.getElementById('lf-summary')!;
 
       let out = index.filter(e =>
+        (!e.model || (q && norm(e.c) === q)) &&
         (!brand || e.bs === brand) &&
         (!appliance || e.as === appliance) &&
-        (!q || norm(e.c).includes(q) || norm(e.m).includes(q))
+        (!q || norm(e.c).includes(q) || e.aliases?.some(alias => norm(alias) === q) || norm(e.m).includes(q))
       );
       if (q) {
         out.sort((a, b) => {
@@ -105,6 +110,7 @@ const schemas = [
           return sa - sb;
         });
       }
+      count = out.length;
       const shown = out.slice(0, 60);
       summary.textContent = out.length
         ? `${out.length} code${out.length > 1 ? 's' : ''} found${out.length > 60 ? ' (showing first 60 — narrow your filters)' : ''}`
@@ -124,10 +130,32 @@ const schemas = [
 
     async function init() {
       try { index = await fetch('/search-index.json').then(r => r.json()); } catch { return; }
+      const models = JSON.parse(document.getElementById('lf-results')!.dataset.models!);
+      index.push(...models.map((m:Entry) => ({...m,bs:m.b.toLowerCase(),as:m.a})));
       render();
       document.getElementById('lf-brand')!.addEventListener('change', render);
       document.getElementById('lf-appliance')!.addEventListener('change', render);
-      document.getElementById('lf-code')!.addEventListener('input', render);
+      const code = document.getElementById('lf-code') as HTMLInputElement;
+      const submit = () => {
+        const q = norm(code.value);
+        const key = JSON.stringify([q,...['lf-brand','lf-appliance'].map(id => (document.getElementById(id) as HTMLSelectElement).value)]);
+        if (!q || lastQuery === key) return;
+        lastQuery = key;
+        const hit = index.find(item => [item.c,...(item.aliases ?? [])].some(v=>norm(v)===q));
+        guideAction('search_submitted',{surface:'lookup',catalog_term:hit?.c ?? 'unmatched',result_count:count});
+        if (!count) guideAction('search_zero_results',{surface:'lookup',result_count:0});
+      };
+      code.addEventListener('input', () => { lastQuery = undefined; render(); });
+      code.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      document.getElementById('lf-results')!.addEventListener('click', e => {
+        const a = (e.target as Element).closest('a');
+        const hit = index.find(item => item.u === a?.pathname);
+        if (!hit) return;
+        submit();
+        const props = {surface:'lookup',guide_id:hit.u,catalog_term:hit.c,result_count:count};
+        guideAction('site_search_click',props);
+        if (hit.model) guideAction('model_selected',props);
+      });
     }
     document.addEventListener('DOMContentLoaded', init);
   </script>

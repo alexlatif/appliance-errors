@@ -1,5 +1,7 @@
 import type { CaptureResult } from 'posthog-js/dist/module.slim.no-external';
 
+import { actionFields } from './guide-action';
+
 const preference = 'ae-guide-analytics';
 const project = import.meta.env.PUBLIC_APPLIANCE_POSTHOG_KEY;
 const production = location.origin === 'https://applianceerrors.com';
@@ -18,11 +20,18 @@ function allowed() {
 }
 
 function pageEvent(event: CaptureResult | null) {
-  if (!event || !allowed() || !['$pageview', '$pageleave'].includes(event.event)) return null;
+  if (!event || !allowed()) return null;
+  const custom = Object.hasOwn(actionFields, event.event);
+  if (!custom && !['$pageview', '$pageleave'].includes(event.event)) return null;
   const props: Record<string, unknown> = {};
   for (const key of ['token', 'distinct_id', '$session_id', '$window_id', '$lib', '$lib_version',
     '$device_type', '$browser', '$os', '$prev_pageview_duration', '$process_person_profile']) {
     if (key in event.properties) props[key] = event.properties[key];
+  }
+  if (custom) {
+    for (const key of actionFields[event.event as keyof typeof actionFields]) {
+      if (key in event.properties) props[key] = event.properties[key];
+    }
   }
   const referrer = document.referrer ? new URL(document.referrer) : null;
   return {
@@ -35,9 +44,18 @@ function pageEvent(event: CaptureResult | null) {
   };
 }
 
+const pending: {name:string; fields:Record<string,string|number>}[] = [];
+window.addEventListener('ae:guide-action', e => {
+  const {name, fields} = (e as CustomEvent).detail;
+  if (!allowed() || !Object.hasOwn(actionFields,name)) return;
+  if (client) client.capture(name,fields);
+  else if (pending.length < 20) pending.push({name,fields});
+});
+
 async function applyConsent() {
   if (toggle) toggle.checked = allowed();
   if (!allowed()) {
+    pending.length = 0;
     if (client && !client.has_opted_out_capturing()) client.opt_out_capturing();
     return;
   }
@@ -63,6 +81,7 @@ async function applyConsent() {
     });
     if (client?.has_opted_out_capturing()) client.opt_in_capturing();
     client?.capture('$pageview');
+    for (const {name,fields} of pending.splice(0)) client?.capture(name,fields);
   } finally { starting = false; }
 }
 

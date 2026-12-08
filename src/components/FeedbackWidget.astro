@@ -16,6 +16,7 @@ const { codeId } = Astro.props;
       👎 Not yet
     </button>
   </div>
+  <p hidden data-feedback-error role="status">Your response could not be saved. Please try again.</p>
   <p class="hidden text-sm text-green-700 font-medium" data-feedback-thanks>
     ✓ Thanks — your feedback helps us improve this guide for the next person.
   </p>
@@ -38,6 +39,7 @@ const { codeId } = Astro.props;
 </div>
 
 <script>
+  import { guideAction } from "../scripts/guide-action";
   document.querySelectorAll<HTMLElement>('[data-feedback]').forEach(box => {
     const id = box.dataset.feedback!;
     const key = `fb:${id}`;
@@ -54,35 +56,57 @@ const { codeId } = Astro.props;
       if (vote === 'no' && askReason) reasons.classList.remove('hidden');
     }
 
-    function post(body: object) {
-      fetch('/api/feedback', {
+    const actionId = crypto.randomUUID();
+    async function post(body: object) {
+      const response = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      }).catch(() => {});
+        body: JSON.stringify({...body,actionId}),
+      });
+      if (!response.ok) throw new Error('Feedback unavailable');
     }
 
-    const prior = localStorage.getItem(key);
+    const error = box.querySelector<HTMLElement>('[data-feedback-error]')!;
+    let prior: string | null = null;
+    try { prior = localStorage.getItem(key); } catch { /* Storage is optional. */ }
     if (prior) { showResult(prior); return; }
 
+    if ('IntersectionObserver' in window) {
+      const view = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          guideAction('feedback_prompt_view',{guide_id:id});
+          view.disconnect();
+        }
+      });
+      view.observe(box);
+    }
     buttons.querySelectorAll<HTMLButtonElement>('button[data-vote]').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
+        if (box.dataset.sending) return;
         const vote = btn.dataset.vote!;
-        localStorage.setItem(key, vote);
+        box.dataset.sending = '1';
+        try { await post({id,vote}); }
+        catch { error.hidden = false; return; }
+        finally { delete box.dataset.sending; }
+        error.hidden = true;
+        try { localStorage.setItem(key, vote); } catch { /* Storage is optional. */ }
         showResult(vote, true);
-        // GA4 event — works even if the KV endpoint is down
-        try { (window as any).gtag?.('event', 'fix_feedback', { code_id: id, vote }); } catch {}
-        post({ id, vote });
+        guideAction('fix_feedback',{guide_id:id,code_id:id,vote});
       });
     });
 
     reasons.querySelectorAll<HTMLButtonElement>('button[data-reason]').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
+        if (box.dataset.sending) return;
         const reason = btn.dataset.reason!;
+        box.dataset.sending = '1';
+        try { await post({id,reason}); }
+        catch { error.hidden = false; return; }
+        finally { delete box.dataset.sending; }
+        error.hidden = true;
         reasons.classList.add('hidden');
         reasonThanks.classList.remove('hidden');
-        try { (window as any).gtag?.('event', 'fix_feedback_reason', { code_id: id, reason }); } catch {}
-        post({ id, reason });
+        guideAction('fix_feedback_reason',{guide_id:id,code_id:id,reason});
       });
     });
   });

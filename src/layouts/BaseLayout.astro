@@ -85,8 +85,10 @@ const ADSENSE_CLIENT = 'ca-pub-9323140183656137'; // hardcoded — must appear o
   <!-- Google Analytics GA4 (loads after consent defaults are set) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6DC15QRJVP" is:inline></script>
   <script is:inline>
-    gtag('js', new Date());
-    gtag('config', 'G-6DC15QRJVP');
+    if (location.origin === 'https://applianceerrors.com') {
+      gtag('js', new Date());
+      gtag('config', 'G-6DC15QRJVP');
+    }
   </script>
 
   <!-- Google AdSense + CMP trigger -->
@@ -261,14 +263,13 @@ const ADSENSE_CLIENT = 'ca-pub-9323140183656137'; // hardcoded — must appear o
 <script is:inline>
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-    if (!a || typeof gtag !== 'function') return;
+    if (!a || location.origin !== 'https://applianceerrors.com' || typeof gtag !== 'function') return;
     try {
       var url = new URL(a.href, location.href);
       if (/partselect|repairclinic|amazon\./.test(url.hostname)) {
-        gtag('event', 'affiliate_click', { retailer: url.hostname.replace(/^www\./, ''), from_page: location.pathname });
+        gtag('event', 'retailer_outbound', { retailer: url.hostname, guide_id: location.pathname });
       } else if (a.closest('#search-container')) {
-        var q = document.querySelector('#search-container input');
-        gtag('event', 'site_search_click', { search_term: q && q.value ? q.value.slice(0, 60) : '', to_page: url.pathname });
+        return; // The search component records the selected catalog entry.
       } else if (url.hostname === location.hostname && url.pathname !== location.pathname) {
         var sec = a.closest('section[id], nav, footer, header');
         var zone = sec ? (sec.id || sec.tagName.toLowerCase()) : 'body';
@@ -279,6 +280,18 @@ const ADSENSE_CLIENT = 'ca-pub-9323140183656137'; // hardcoded — must appear o
 </script>
 <script>
   import "../scripts/guide-analytics";
+  import { guideAction } from '../scripts/guide-action';
+  const page = location.pathname;
+  const guide = /^\/brands\/[^/]+\/[^/]+\/[^/]+\/$/.test(page);
+  if (guide) guideAction('guide_opened',{guide_id:page});
+  if (location.origin === 'https://applianceerrors.com' && matchMedia('(max-width: 767px)').matches && Math.random() < 0.25) {
+    const page_family = /\/(diagnostic-mode|reset)\/$/.exec(page)?.[1] ?? (guide ? 'code' : page.split('/')[1] || 'home');
+    import('web-vitals').then(({onLCP,onINP,onCLS}) => {
+      const record = ({name,value,id}: import('web-vitals').Metric) =>
+        guideAction('mobile_web_vital',{metric_name:name,metric_value:value,metric_id:id,page_family});
+      onLCP(record); onINP(record); onCLS(record);
+    }).catch(() => {});
+  }
 </script>
 </body>
 </html>

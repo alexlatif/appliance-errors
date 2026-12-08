@@ -11,6 +11,7 @@ export const GET: APIRoute = () => {
       a: app?.name ?? c.appliance,
       as: c.appliance,
       c: c.code,
+      aliases: c.aliases,
       m: c.meaning,
       sev: c.severity,
       u: `/brands/${c.brand}/${c.appliance}/${slugifyCode(c.code)}/`,

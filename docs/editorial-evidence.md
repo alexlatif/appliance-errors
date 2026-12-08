@@ -15,6 +15,14 @@ Initial source review by Codex. Publication sign-off and live verification are r
 | GE dishwasher reset | [GE support, “Beeping Sound, Blinking or Will Not Start”](https://products.geappliances.com/appliance/gea-support-search-content?contentId=17380) distinguishes Start/Reset panel behavior and directs owners to model manuals. | Use only the documented owner-facing action for the identified panel. Hold instructions about other panels and recurring faults until documented. |
 | Samsung washer diagnostics | [Samsung Smart Install](https://www.samsung.com/us/support/answer/ANS10004796/) has separate front- and top-load sections and addresses an existing error display. [Smart Care compatibility](https://www.samsung.com/us/support/answer/ANS10004808/) identifies the relevant button. | Distinguish Smart Care, Smart Install and technician service mode. Hold service-mode instructions and any model/button combination without direct evidence. |
 
+## December 8 search and discovery release
+
+| Guide | Model or control scope and source | Reviewed change |
+|---|---|---|
+| Bosch dishwasher E15 | [Bosch E15 owner guidance](https://www.bosch-home.com/us/owner-support/get-support/support-selfhelp-dishwasher-error-e15) and [fault table, p. 26](https://media3.bosch-home.com/Documents/9001931884_A.pdf) | Codex checked the water-in-base meaning and turn-off-inflow/service instruction. Removed tilt instructions and unsupported cause percentages. |
+| Miele washer F50 | [Miele USA washer and washer-dryer support, F50 technical fault](https://www.mieleusa.com/support/customer-assistance/washer-1323/all/fault_f50-93191881099) | Codex checked the drum-drive meaning and service referral. The manufacturer does not identify a failed part from this code. |
+| LG dryer CL | [LG CL support, control lock](https://www.lg.com/us/support/help-library/lg-dryer-error-code-a-cl-error-appears-on-the-display-or-the-select-function-button-is-not-working--20154713194321) and [DLHC1455 display, p. 31](https://media.us.lg.com/m/e3e5e3c5fb5468d/original/DLHC1455_-Owners-Manual.pdf#page=31) | Codex checked the lock indicator and model-dependent button guidance. Retain the code guide for navigation and recheck indexing against other dryer status guides. |
+
 ## Publication check
 
 1. Compare every changed technical sentence and FAQ answer with the cited section.

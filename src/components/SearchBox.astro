@@ -1,8 +1,8 @@
 ---
-// No server-side data — search index loaded lazily from /search-index.json on first keystroke
+import { modelIndex } from '../utils/model-search';
 ---
 
-<div class="relative w-full max-w-2xl mx-auto" id="search-container">
+<div class="relative w-full max-w-2xl mx-auto" id="search-container" data-models={JSON.stringify(modelIndex)}>
   <label for="code-search" class="sr-only">Search appliance error codes</label>
   <div class="relative">
     <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-blue-200 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -11,7 +11,7 @@
     <input
       id="code-search"
       type="search"
-      placeholder="Type any error code — D80, F21, LC, OE, SE…"
+      placeholder="Enter an error code or model number"
       autocomplete="off"
       autocorrect="off"
       spellcheck="false"
@@ -31,18 +31,23 @@
     <div id="search-results-list"></div>
     <div id="search-no-results" class="hidden p-6 text-center text-gray-500">
       <div class="text-2xl mb-2">🔍</div>
-      <p class="font-medium">No codes matched.</p>
+      <p class="font-medium">No matching code or supported model.</p>
       <p class="text-sm mt-1">Try just the letters — e.g. <strong>oe</strong>, <strong>f21</strong>, <strong>lc</strong></p>
     </div>
   </div>
 </div>
 
 <script>
-  type IndexEntry = {b:string;bs:string;a:string;as:string;c:string;m:string;sev:string;u:string};
+  import { guideAction } from '../scripts/guide-action';
+  type IndexEntry = {b:string;a:string;c:string;m:string;sev?:string;u:string;aliases?:string[];model?:boolean};
+  const models: IndexEntry[] = JSON.parse(document.getElementById('search-container')!.dataset.models!);
   const sev: Record<string,string> = {low:'🟢',medium:'🟡',high:'🔴',critical:'⛔'};
 
   let index: IndexEntry[] | null = null;
-  let loading = false;
+  let loading: Promise<IndexEntry[]> | undefined;
+  let active: IndexEntry[] = [];
+  let lastSubmitted = '';
+  let rendered = '';
 
   const input  = document.getElementById('code-search') as HTMLInputElement|null;
   const results = document.getElementById('search-results');
@@ -60,22 +65,21 @@
 
   async function ensureIndex() {
     if (index) return;
-    if (loading) return;
-    loading = true;
     spinner?.classList.remove('hidden');
-    try {
-      index = await fetch('/search-index.json').then(r => r.json());
-    } catch {
-      index = [];
-    } finally {
-      spinner?.classList.add('hidden');
-      loading = false;
-    }
+    loading ??= fetch('/search-index.json').then(async response => {
+      if (!response.ok) throw new Error('Search unavailable');
+      return await response.json() as IndexEntry[];
+    });
+    try { index = [...models, ...await loading]; }
+    finally { loading = undefined; spinner?.classList.add('hidden'); }
   }
 
   function score(item: IndexEntry, qn: string): number {
     const cn = norm(item.c);
+    if (!qn) return 0;
     if (cn === qn) return 100;
+    if (item.aliases?.some(alias => norm(alias) === qn)) return 95;
+    if (item.model) return cn.startsWith(qn) && qn.length >= 3 ? 70 : 0;
     if (cn.startsWith(qn)) return 80;
     if (norm(item.b + item.c).includes(qn)) return 60;
     if (norm(item.m + item.a).includes(qn)) return 40;
@@ -94,8 +98,8 @@
           ${item.c}
         </div>
         <div class="flex-1 min-w-0">
-          <div class="font-semibold text-gray-900 text-sm">${hi(item.b, q)} ${item.a} <span class="text-gray-400">—</span> Error ${hi(item.c, q)}</div>
-          <div class="text-gray-500 text-xs mt-0.5 truncate">${sev[item.sev]||''} ${item.m}</div>
+          <div class="font-semibold text-gray-900 text-sm">${item.model ? item.m : hi(item.b, q) + ' ' + item.a + ' — Error ' + hi(item.c, q)}</div>
+          <div class="text-gray-500 text-xs mt-0.5 truncate">${item.sev ? (sev[item.sev] || '') + ' ' + item.m : 'Model guide'}</div>
         </div>
         <svg class="w-4 h-4 text-gray-300 flex-shrink-0 mt-1 group-hover:text-blue-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -109,7 +113,9 @@
   async function doSearch(raw: string) {
     const q = raw.trim();
     if (q.length < 1) { hide(); return; }
-    await ensureIndex();
+    try { await ensureIndex(); }
+    catch { hide(); return; }
+    if (input?.value.trim() !== q) return;
     if (!index) return;
     const qn = norm(q);
     const seen = new Set<string>();
@@ -120,11 +126,33 @@
       if (s > 0) { hits.push(item); seen.add(item.u); }
     }
     hits.sort((a,b) => score(b,qn) - score(a,qn));
+    active = hits;
+    rendered = q;
     render(hits, q);
   }
 
   input?.addEventListener('input', e => doSearch((e.target as HTMLInputElement).value));
-  input?.addEventListener('keydown', e => { if (e.key==='Escape') { hide(); input.blur(); } });
+  function submitted() {
+    if (!input || !rendered || rendered !== input.value.trim() || lastSubmitted === rendered) return;
+    lastSubmitted = rendered;
+    const exact = active.find(item => [item.c,...(item.aliases ?? [])].some(v => norm(v) === norm(rendered)));
+    guideAction('search_submitted',{surface:'home',catalog_term:exact?.c ?? 'unmatched',result_count:active.length});
+    if (!active.length) guideAction('search_zero_results',{surface:'home',result_count:0});
+  }
+  input?.addEventListener('input', () => { lastSubmitted = ''; });
+  input?.addEventListener('keydown', async e => {
+    if (e.key === 'Escape') { hide(); input.blur(); }
+    if (e.key === 'Enter') { await doSearch(input.value); submitted(); }
+  });
+  list?.addEventListener('click', e => {
+    const link = (e.target as Element).closest('a');
+    const item = active.find(hit => hit.u === link?.pathname);
+    if (!item) return;
+    submitted();
+    const props = {surface:'home',catalog_term:item.c,guide_id:item.u,result_count:active.length};
+    guideAction('site_search_click',props);
+    if (item.model) guideAction('model_selected',props);
+  });
   document.addEventListener('click', e => {
     if (!document.getElementById('search-container')?.contains(e.target as Node)) hide();
   });

@@ -1,6 +1,18 @@
 {
   "_note": "Hand-curated <title>/<meta description> overrides for CTR harvesting on page-1 pages. Keys: codePages by errorCode.id, errorPages by normalized disambig slug. Absent key = template default. Keep titles ≤60 chars, accurate to error-codes.json meanings. Log every change in docs/experiment-log.md.",
   "codePages": {
+    "lg-dryer-cl": {
+      "title": "LG Dryer CL Display: How to Identify Control Lock",
+      "description": "CL means the dryer controls are locked. Match the lock button to your LG model and check how to release it before changing settings."
+    },
+    "miele-washer-f50": {
+      "title": "Miele washer F50: drum drive fault and service",
+      "description": "Miele identifies F50 on a washer or washer-dryer as a drum drive fault. Its owner guidance directs you to arrange a repair. The display alone does not identify a replacement part."
+    },
+    "bosch-dishwasher-e15": {
+      "title": "Bosch dishwasher E15: water detected in the base",
+      "description": "The leak-protection switch has detected water in the base. Bosch directs owners to turn off the dishwasher’s water supply and contact service."
+    },
     "frigidaire-oven-f15": {
       "title": "Frigidaire Oven F15 Error: Check Your Control Model",
       "description": "On an ES 630B oven control, F15 indicates a control-to-relay communication fault. Other controls use F15 for a self-check. Match the service sheet to your model."

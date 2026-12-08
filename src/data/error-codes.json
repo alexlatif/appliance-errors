@@ -6107,28 +6107,23 @@
       "appliance": "dryer",
       "code": "CL",
       "aliases": [],
-      "meaning": "Child lock is active — controls are locked",
-      "detail": "CL is a status indicator rather than a fault: it signals that the Child Lock mode is engaged, so the control board ignores all touch or button inputs except Power. It fires whenever the lock is toggled on, either deliberately or by accidentally holding the assigned button. Unlike genuine error codes, no sensor fault or component failure is involved, which is why it clears simply by disabling the lock rather than through diagnostics or repair.",
+      "meaning": "Control Lock is enabled",
+      "detail": "When CL appears and the controls stop responding, the dryer is showing its Control Lock status. On the LG DLHC1455 series, CL and the lock icon appear while the controls are locked.",
       "severity": "low",
-      "category": "control_panel",
+      "category": "normal",
       "causes": [
         {
-          "description": "Child Lock enabled accidentally",
-          "frequency": 85
-        },
-        {
-          "description": "Control panel button stuck",
-          "frequency": 15
+          "description": "The Control Lock setting is active."
         }
       ],
       "fixes": [
         {
-          "title": "Disable child lock",
-          "description": "Press and hold the Child Lock button for 3–5 seconds until the CL indicator turns off. On some models, press and hold 'Temp' for 3 seconds."
+          "title": "Identify the lock control",
+          "description": "Look for the button marked Control Lock or a lock symbol. Check the owner’s manual for the complete model number if your panel has a different label."
         },
         {
-          "title": "Power cycle if a button is stuck",
-          "description": "If CL won't clear, unplug the dryer for 60 seconds, plug back in, and hold the Child Lock button again. A sticky button may need cleaning around its edges."
+          "title": "Unlock the controls",
+          "description": "For the button identified by LG’s control-lock instructions, hold the lock control for three seconds. Confirm CL clears before choosing settings."
         }
       ],
       "diy_difficulty": "easy",
@@ -6136,11 +6131,26 @@
       "cost_hi": 0,
       "pro_cost_lo": 0,
       "pro_cost_hi": 0,
-      "reset_instructions": "Hold the Child Lock button for 3 seconds to unlock.",
+      "reset_instructions": "Use the Control Lock button identified for the model. CL alone gives no reason to replace a part or reset power.",
       "related_codes": [],
-      "when_to_call_pro": "Child lock does not require service.",
-      "models_affected": "Most LG electric and gas dryers with an electronic control panel, including models such as DLEX3900W, DLE3500W, DLEX4500B, DLE7150W, and DLG3601W",
-      "real_world_notes": "Owners commonly report CL appearing after cleaning the panel or when children press buttons, and are surprised the dryer won't start. The quick win is usually holding the Child Lock (or Temp) button for a few seconds until the indicator disappears; a brief power cycle tends to resolve the rare case where a sticky button keeps re-triggering it."
+      "when_to_call_pro": "If the correct control for your model does not release the lock, contact LG support with the model number and a description of the display.",
+      "models_affected": "The DLHC1455 series is documented in its owner’s manual. Other LG dryer panels can assign Control Lock to a different button. Use the label on your panel and its matching manual.",
+      "references": [
+        {
+          "name": "LG dryer support, Control Lock buttons and CL",
+          "url": "https://www.lg.com/us/support/help-library/lg-dryer-error-code-a-cl-error-appears-on-the-display-or-the-select-function-button-is-not-working--20154713194321"
+        },
+        {
+          "name": "LG DLHC1455 owner’s manual, display indicators",
+          "url": "https://media.us.lg.com/m/e3e5e3c5fb5468d/original/DLHC1455_-Owners-Manual.pdf#page=31"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Does CL on an LG dryer require parts?",
+          "a": "CL indicates Control Lock. Identify the lock button for the exact panel and follow the owner’s manual."
+        }
+      ]
     },
     {
       "id": "lg-dryer-np",
@@ -17888,71 +17898,53 @@
       "appliance": "dishwasher",
       "code": "E15",
       "aliases": [],
-      "meaning": "Leak protection activated — water detected in base tray",
-      "detail": "E15 fires when a polystyrene float in the base tray rises against a microswitch, telling the control board that water has pooled beneath the tub. The board triggers AquaStop, running the drain pump continuously and locking the cycle until the tray is dry and the float drops. Unlike E24/E25, which point to blocked or restricted drainage through the pump and hose, E15 specifically indicates water has escaped the sealed circuit into the base — from a leak, overfill, or even heavy condensation.",
+      "meaning": "water detected in the base",
+      "detail": "The leak-protection switch has detected water in the base. Bosch directs owners to turn off the dishwasher’s water supply and contact service.",
       "severity": "high",
       "category": "leak",
       "causes": [
         {
-          "description": "Overfilled with water — door seal worn or torn",
-          "frequency": 30
-        },
-        {
-          "description": "Sump or pump housing crack allowing water into base",
-          "frequency": 25
-        },
-        {
-          "description": "Condensation or steam accumulation triggering float sensor",
-          "frequency": 20
-        },
-        {
-          "description": "Internal hose connection loose or cracked",
-          "frequency": 15
-        },
-        {
-          "description": "Using too much detergent causing foam overflow",
-          "frequency": 10
+          "description": "The leak-protection switch has detected water in the base."
         }
       ],
       "fixes": [
         {
-          "title": "Tilt the dishwasher to drain the base",
-          "description": "With power off at the breaker, carefully tilt the dishwasher forward about 45 degrees. Water will drain from the base pan. Place towels down. Let it sit tilted for 1–2 minutes.",
-          "warning": "Turn off power at the breaker before tilting. The unit is heavy — get assistance."
+          "title": "Close the dishwasher water supply",
+          "description": "Turn off the water inflow to the dishwasher as directed by Bosch."
         },
         {
-          "title": "Allow the base to dry",
-          "description": "After draining, leave the dishwasher upright with the door open for several hours to allow any remaining moisture to evaporate from the base."
-        },
-        {
-          "title": "Check the door seal",
-          "description": "Run your fingers along the full perimeter of the rubber door gasket. Look for cracks, tears, or sections that have pulled away from the channel. Replace if damaged.",
-          "parts": [
-            "Bosch door gasket ($30–$70)"
-          ]
-        },
-        {
-          "title": "Check for oversudsing",
-          "description": "If you used too much detergent, suds overflow into the base. Use only recommended dishwasher detergent — 1 tablespoon maximum."
-        },
-        {
-          "title": "Inspect internal hose connections",
-          "description": "If the above don't apply, access the inside of the door panel and check the water inlet, circulation, and drain hoses for cracks or loose connections."
+          "title": "Contact Bosch service",
+          "description": "Give service the full E-Nr from the rating plate and the displayed E15 code."
         }
       ],
-      "diy_difficulty": "moderate",
+      "diy_difficulty": "pro_only",
       "cost_lo": 0,
       "cost_hi": 100,
       "pro_cost_lo": 150,
       "pro_cost_hi": 380,
-      "reset_instructions": "Tilt the unit to drain the base, allow it to dry completely, then restart. If the leak has been resolved, the float sensor will reset and the E15 code will clear.",
+      "reset_instructions": "Clearing the display does not explain the water in the base. Follow the leak-protection instruction in the manual for your model.",
       "related_codes": [
         "E24",
         "E25"
       ],
-      "when_to_call_pro": "If E15 recurs after drying and the door seal is intact, there is an internal water leak (cracked sump, hose, or pump) requiring professional inspection.",
-      "models_affected": "Virtually all Bosch dishwashers equipped with the AquaStop anti-flood system, including models such as SHEM63W55N, SHPM65Z55N, SHXM4AY55N, SHEM3AY55N, SHP878ZD5N, and SHX878ZD5N.",
-      "real_world_notes": "Owners commonly report E15 appearing suddenly mid-cycle, sometimes with a running pump that won't stop. A frequent false trigger is steam or condensation after a hot cycle rather than an actual leak, so many find that simply tilting to drain and letting the base dry overnight clears it; if it returns quickly, suspect a real leak."
+      "when_to_call_pro": "Give service the full E-Nr from the rating plate and the displayed E15 code.",
+      "models_affected": "Bosch dishwashers displaying E15, including models covered by manual 9001931884_A, fault table on page 26. Check the manual for your full E-Nr.",
+      "references": [
+        {
+          "name": "Bosch dishwasher support, E15",
+          "url": "https://www.bosch-home.com/us/owner-support/get-support/support-selfhelp-dishwasher-error-e15"
+        },
+        {
+          "name": "Fault table, page 26",
+          "url": "https://media3.bosch-home.com/Documents/9001931884_A.pdf"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "What should I do when E15 appears?",
+          "a": "The leak-protection switch has detected water in the base. Bosch directs owners to turn off the dishwasher’s water supply and contact service."
+        }
+      ]
     },
     {
       "id": "bosch-dishwasher-e24",
@@ -27667,40 +27659,23 @@
       "appliance": "washer",
       "code": "F50",
       "aliases": [],
-      "meaning": "Drive fault — motor or drive electronics",
-      "detail": "F50 fires when the control board loses valid feedback from the drive system — the electronic commutation circuit, motor windings, or hall sensors that report rotor position. Because the board cannot confirm the motor is turning as commanded, it halts to protect the hardware. Unlike speed- or tachometer-specific drive codes such as F53 and F56, F50 flags a broader drive or motor-control failure, which often lies in the control electronics or wiring rather than the durable brushless motor itself.",
+      "meaning": "drum drive fault and service",
+      "detail": "Miele identifies F50 on a washer or washer-dryer as a drum drive fault. Its owner guidance directs you to arrange a repair. The display alone does not identify a replacement part.",
       "severity": "high",
       "category": "motor",
       "causes": [
         {
-          "description": "Motor control electronics fault",
-          "frequency": 45
-        },
-        {
-          "description": "Motor winding or hall-sensor fault",
-          "frequency": 30
-        },
-        {
-          "description": "Extreme overload jamming the drum",
-          "frequency": 15
-        },
-        {
-          "description": "Wiring to motor damaged",
-          "frequency": 10
+          "description": "Miele identifies F50 on a washer or washer-dryer as a drum drive fault."
         }
       ],
       "fixes": [
         {
-          "title": "Power cycle and reduce load",
-          "description": "Unplug for 10 minutes and remove some laundry — a transient drive fault may clear."
+          "title": "Record the model and fault",
+          "description": "Copy the model number and the exact code from the display for the service booking."
         },
         {
-          "title": "Check the drum turns freely",
-          "description": "With power off, confirm nothing is jamming the drum or belt."
-        },
-        {
-          "title": "Drive diagnosis",
-          "description": "Persistent F50 needs board/motor diagnosis by Miele."
+          "title": "Book a service appointment",
+          "description": "Use the repair booking link in Miele’s F50 support entry."
         }
       ],
       "diy_difficulty": "pro_only",
@@ -27708,14 +27683,25 @@
       "cost_hi": 0,
       "pro_cost_lo": 300,
       "pro_cost_hi": 600,
-      "reset_instructions": "Unplug 10 minutes and restart with a lighter load. If F50 persists, the drive needs service.",
+      "reset_instructions": "Miele lists F50 as a technical fault requiring service and gives no owner reset procedure in its F50 entry.",
       "related_codes": [
         "F53",
         "F56"
       ],
-      "when_to_call_pro": "Drive electronics and motor work on Miele washers require authorized technicians.",
-      "models_affected": "Miele W1 Series front-load washers, and broadly Miele washers using brushless (electronically commutated) drive motors",
-      "real_world_notes": "Owners commonly report F50 appearing mid-cycle, sometimes after a heavily overloaded or unevenly packed drum, and a power cycle with a lighter load occasionally clears a one-off event. A persistently repeating F50 usually points to the drive electronics and typically needs authorized service rather than another restart attempt."
+      "when_to_call_pro": "Use the repair booking link in Miele’s F50 support entry.",
+      "models_affected": "Miele washers and washer-dryers displaying F50 under the Miele USA Washer support entry. Use the model number to select the matching manual.",
+      "references": [
+        {
+          "name": "Miele USA Washer support, Fault F50",
+          "url": "https://www.mieleusa.com/support/customer-assistance/washer-1323/all/fault_f50-93191881099"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "What should I do when F50 appears?",
+          "a": "Miele identifies F50 on a washer or washer-dryer as a drum drive fault. Its owner guidance directs you to arrange a repair. The display alone does not identify a replacement part."
+        }
+      ]
     },
     {
       "id": "miele-washer-f51",

@@ -6,7 +6,7 @@ import BreadcrumbNav from '../../../../components/BreadcrumbNav.astro';
 import AdSlot from '../../../../components/AdSlot.astro';
 import {
   brands, applianceTypes, getBrand, getApplianceType,
-  getCodesByBrandAndAppliance
+  getCodesByBrandAndAppliance, slugifyCode
 } from '../../../../utils/data';
 import { breadcrumbSchema } from '../../../../utils/schema';
 import proceduresData from '../../../../data/procedures.json';
@@ -28,6 +28,11 @@ const brand = getBrand(brandSlug!)!;
 const appType = getApplianceType(appSlug!);
 const codes = getCodesByBrandAndAppliance(brandSlug!, appSlug!);
 
+const readerCode: Record<string,string> = {
+  'samsung/washer':'AP', 'haier/washer':'E7', 'samsung/oven':'E-3',
+  'miele/washer':'F11', 'bosch/dishwasher':'E15',
+};
+const highlighted = codes.find(c => c.code.toUpperCase() === readerCode[brandSlug + '/' + appSlug]);
 // Group by severity
 const bySeverity: Record<string, typeof codes> = { critical: [], high: [], medium: [], low: [] };
 for (const c of codes) bySeverity[c.severity]?.push(c);
@@ -108,6 +113,10 @@ const proHi = codes.length ? Math.max(...codes.map(c => c.pro_cost_hi)) : 0;
       </div>
     )}
 
+    {highlighted && <p class="mb-5 text-gray-700">
+      Seeing <strong>{highlighted.code}</strong> on the display?{' '}
+      <a class="text-brand-600 underline" href={`/brands/${brandSlug}/${appSlug}/${slugifyCode(highlighted.code)}/`}>{highlighted.meaning}</a>.
+    </p>}
     {hasProcedures && (
       <div class="flex flex-wrap gap-3 mb-8">
         <a href={`/brands/${brandSlug}/${appSlug}/diagnostic-mode/`}

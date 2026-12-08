@@ -6,6 +6,8 @@ import modelsData from '../data/models.json';
 import proceduresData from '../data/procedures.json';
 import symptomsData from '../data/symptoms.json';
 
+import reviewedWinners from '../data/sitemap-winners.json';
+
 const BASE = 'https://applianceerrors.com';
 const SITE_LAUNCH = '2026-06-10';
 
@@ -37,6 +39,7 @@ export const GET: APIRoute = () => {
   // Appliance type index pages
   for (const at of applianceTypes) {
     const codes = errorCodes.filter(c => c.appliance === at.slug);
+    if (!codes.length) continue;
     urls.push(url(`/appliances/${at.slug}/`, 0.8, codes.length ? latestVerified(codes) : SITE_LAUNCH));
   }
 
@@ -135,6 +138,12 @@ export const GET: APIRoute = () => {
       const codes = errorCodes.filter(c => c.appliance === a);
       urls.push(url(`/costs/${a}/`, 0.7, latestVerified(codes)));
     }
+  }
+
+  // Keep the approved off-sitemap cohort independent of brand-wide index policy.
+  const existing = new Set(urls.map(entry => entry.match(/<loc>(.*?)<\/loc>/)?.[1]));
+  for (const path of reviewedWinners) {
+    if (!existing.has(BASE + path)) urls.push('  <url><loc>' + BASE + path + '</loc></url>');
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

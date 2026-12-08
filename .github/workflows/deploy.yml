@@ -35,6 +35,9 @@ jobs:
           PUBLIC_APPLIANCE_POSTHOG_KEY: ${{ vars.PUBLIC_APPLIANCE_POSTHOG_KEY }}
         run: npm run build
 
+      - name: Validate built search surfaces
+        run: python3 scripts/check-search-release.py
+
       - name: Deploy to Cloudflare Pages
         run: npx wrangler pages deploy dist --project-name=appliance-errors --commit-dirty=true
         env:

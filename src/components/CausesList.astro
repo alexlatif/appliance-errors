@@ -2,7 +2,7 @@
 import type { Cause } from '../utils/types';
 export interface Props { causes: Cause[]; }
 const { causes } = Astro.props;
-const sorted = [...causes].sort((a, b) => b.frequency - a.frequency);
+const sorted = [...causes].sort((a, b) => (b.frequency ?? 0) - (a.frequency ?? 0));
 ---
 <ol class="space-y-3">
   {sorted.map((cause, i) => (
@@ -13,11 +13,11 @@ const sorted = [...causes].sort((a, b) => b.frequency - a.frequency);
       <div class="flex-1 pt-1">
         <div class="flex items-center justify-between gap-4">
           <span class="font-medium text-gray-800">{cause.description}</span>
-          <span class="text-sm text-gray-500 flex-shrink-0">{cause.frequency}% of cases</span>
+          {cause.frequency != null && <span class="text-sm text-gray-500 flex-shrink-0">{cause.frequency}% of cases</span>}
         </div>
-        <div class="mt-1 h-1.5 bg-gray-200 rounded-full">
+        {cause.frequency != null && <div class="mt-1 h-1.5 bg-gray-200 rounded-full">
           <div class="h-1.5 bg-brand-500 rounded-full" style={`width: ${cause.frequency}%`}></div>
-        </div>
+        </div>}
       </div>
     </li>
   ))}

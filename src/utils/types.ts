@@ -16,7 +16,7 @@ export interface ApplianceType {
 
 export interface Cause {
   description: string;
-  frequency: number; // 0-100 percent
+  frequency?: number; // Include only when a measured rate is available.
 }
 
 export interface FixStep {
@@ -52,6 +52,8 @@ export interface ErrorCode {
   when_to_call_pro: string;
   /** Owner-experience notes from the enrichment pipeline (Phase 2). */
   real_world_notes?: string;
+  references?: { name: string; url: string }[];
+  reviewed_faqs?: { q: string; a: string }[];
 }
 
 export interface SiteData {

@@ -94,10 +94,11 @@ export function errorCodeFaqs(
   brandName: string,
   appName: string,
 ): Array<{ q: string; a: string }> {
+  if (errorCode.reviewed_faqs) return errorCode.reviewed_faqs;
   const code = errorCode.code;
   const app = appName.toLowerCase();
   const cat = categoryWord(errorCode.category);
-  const causes = [...(errorCode.causes ?? [])].sort((a, b) => b.frequency - a.frequency);
+  const causes = [...(errorCode.causes ?? [])].sort((a, b) => (b.frequency ?? 0) - (a.frequency ?? 0));
   const fixes = errorCode.fixes ?? [];
   const saving = errorCode.pro_cost_lo - errorCode.cost_lo;
   const faqs: Array<{ q: string; a: string }> = [];
@@ -114,7 +115,7 @@ export function errorCodeFaqs(
   faqs.push({ q: `Can I keep using my ${brandName} ${appName} when error ${code} appears?`, a: keepUsing });
 
   // Q2 — most common causes, ranked with real frequencies (data-grounded, unique per code)
-  if (causes.length > 0) {
+  if (causes.length > 0 && causes.every(c => c.frequency != null)) {
     const parts = causes.slice(0, 3).map((c, i) => {
       const desc = c.description.charAt(0).toLowerCase() + c.description.slice(1);
       return i === 0

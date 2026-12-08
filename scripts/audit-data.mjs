@@ -36,7 +36,7 @@ for (const c of codes) {
   if (!c.reset_instructions || c.reset_instructions.length < 30) warn(`${tag}: reset_instructions thin`);
   if (!c.when_to_call_pro || c.when_to_call_pro.length < 30) warn(`${tag}: when_to_call_pro thin`);
 
-  if (Array.isArray(c.causes) && c.causes.length >= 2) {
+  if (Array.isArray(c.causes) && c.causes.length >= 2 && c.causes.some(x => x.frequency != null)) {
     const sum = c.causes.reduce((a, x) => a + (x.frequency ?? 0), 0);
     if (sum < 80 || sum > 120) warn(`${tag}: cause frequencies sum to ${sum}%`);
   }

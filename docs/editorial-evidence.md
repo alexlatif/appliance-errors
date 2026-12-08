@@ -1,0 +1,22 @@
+# Technical evidence for ApplianceErrors guides
+
+For new or revised technical guidance, the reviewing editor records the guide URL, model or control family, document title and URL, applicable section, claim supported, reviewer, review date and release revision. A model lookup can identify the appliance. A service-mode sequence needs a document that actually supplies the sequence for that model. When the evidence covers only an owner-facing check, limit the guide to that check.
+
+Record each high-consequence instruction separately. A list of possible causes does not establish their relative frequency. A published percentage needs a measured numerator, denominator and population applicable to the named models. Remove unsupported rates from summaries, cause lists, FAQs and structured data together. Check the rendered page, its metadata and entry points that reuse the same data. The person responsible for publishing signs off the scoped claim and final copy. Mark unverified variants explicitly and escalate technician-only diagnosis to service.
+
+## Pilot review record • December 8, 2026
+
+Initial source review by Codex. Publication sign-off and live verification are recorded separately.
+
+| Guide | Supported scope and source | Disposition |
+|---|---|---|
+| GE washer diagnostics | GTW750CSL1WS is identifiable in [GE's model catalog](https://www.geapplianceparts.com/store/parts/assembly/GTW750CSL1WS), including the owner's manual. | Confirmed model identity. Hold an exact service-entry button sequence until the matching tech sheet and section are identified. |
+| Frigidaire oven F15 | The [ES 630B service sheet, F15 row](https://content.syndigo.com/asset/594e5116-6811-4e60-944e-d4504d9202de/original.pdf) describes the control-to-relay link. A [different controller sheet, F15 row](https://content.syndigo.com/asset/ebbe06c8-80dd-4dd9-8b84-0905e400d78f/original.pdf) describes a self-check fault. Neither provides repair incidence. | Correct the generic meaning and remove the 40/30/25/5 percentages and universal parts-replacement order. Record this accuracy correction separately from a later SEO treatment. |
+| GE dishwasher reset | [GE support, “Beeping Sound, Blinking or Will Not Start”](https://products.geappliances.com/appliance/gea-support-search-content?contentId=17380) distinguishes Start/Reset panel behavior and directs owners to model manuals. | Use only the documented owner-facing action for the identified panel. Hold instructions about other panels and recurring faults until documented. |
+| Samsung washer diagnostics | [Samsung Smart Install](https://www.samsung.com/us/support/answer/ANS10004796/) has separate front- and top-load sections and addresses an existing error display. [Smart Care compatibility](https://www.samsung.com/us/support/answer/ANS10004808/) identifies the relevant button. | Distinguish Smart Care, Smart Install and technician service mode. Hold service-mode instructions and any model/button combination without direct evidence. |
+
+## Publication check
+
+1. Compare every changed technical sentence and FAQ answer with the cited section.
+2. Check the same claim in rendered HTML, search metadata and JSON-LD.
+3. Record the release SHA and first verified production response. Update the comparison log for any correction to a treatment or comparison page.

@@ -21071,65 +21071,59 @@
       "appliance": "oven",
       "code": "F15",
       "aliases": [],
-      "meaning": "EOC / relay board communication loss — control fault",
-      "detail": "F15 indicates a signal loss between the Electronic Oven Control (EOC) and the oven relay board, so the control can no longer command the heating relays. The range will not heat reliably until the link or a failed board is restored.",
+      "meaning": "Oven control fault; the F15 definition depends on the control platform",
+      "detail": "On an ES 630B electric range, F15 describes a loss of communication between the oven control and its relay board. Another service sheet defines F15 as a controller self-check failure. The code alone cannot identify a failed part. Match the complete model number and service sheet before arranging diagnosis.",
       "severity": "high",
       "category": "control_board",
       "causes": [
         {
-          "description": "Loose/failed ribbon or wiring between EOC and relay board",
-          "frequency": 40
+          "description": "On the ES 630B platform, a fault in the control-to-relay communication path"
         },
         {
-          "description": "Relay board failure",
-          "frequency": 30
-        },
-        {
-          "description": "EOC (control board) failure",
-          "frequency": 25
-        },
-        {
-          "description": "Power surge damaging the control link",
-          "frequency": 5
+          "description": "On platforms whose F15 entry describes a failed self-check, a controller fault requiring model-specific diagnosis"
         }
       ],
       "fixes": [
         {
-          "title": "Power cycle",
-          "description": "Turn off the circuit breaker for 5–15 minutes, then restore power to clear a transient F15."
+          "title": "Record the model and code",
+          "description": "Copy the full model number from the rating label and note when F15 appeared. Use the model number to obtain the matching service documentation from Frigidaire."
         },
         {
-          "title": "Reseat the EOC-to-relay wiring",
-          "description": "Open the rear/console panel and reseat the ribbon and connectors between the EOC and the relay board.",
-          "warning": "Unplug the range before accessing internal components."
-        },
-        {
-          "title": "Replace the relay board",
-          "description": "If the wiring is sound and F15 persists, the relay board is the more common failure on this code.",
-          "parts": [
-            "Frigidaire oven relay board ($80–$200)"
-          ],
-          "warning": "Photograph all wiring before disconnecting."
-        },
-        {
-          "title": "Replace the EOC",
-          "description": "If a new relay board does not clear F15, replace the EOC/control board.",
-          "parts": [
-            "Frigidaire oven ERC/EOC board ($100–$280)"
-          ]
+          "title": "Arrange model-specific diagnosis",
+          "description": "If F15 persists or the oven heats unexpectedly, stop using the oven and arrange service. A qualified technician can use the fault table for that control platform."
         }
       ],
-      "diy_difficulty": "hard",
+      "diy_difficulty": "pro_only",
       "cost_lo": 80,
       "cost_hi": 280,
       "pro_cost_lo": 200,
       "pro_cost_hi": 500,
-      "reset_instructions": "Turn off the breaker 5–15 minutes. If F15 returns, reseat the EOC-to-relay wiring, then replace the relay board.",
+      "reset_instructions": "Follow the owner’s manual for the exact model if it specifies a reset. If F15 returns, stop using the oven and contact service.",
       "related_codes": [
         "F12",
         "F14"
       ],
-      "when_to_call_pro": "If reseating the wiring does not clear F15, replace the relay board first and the EOC if it persists."
+      "when_to_call_pro": "Contact a qualified technician if the code persists or heating is abnormal. Supply the model number and the displayed code before ordering parts.",
+      "references": [
+        {
+          "name": "ES 630B electric range service data sheet • F15 fault table",
+          "url": "https://content.syndigo.com/asset/594e5116-6811-4e60-944e-d4504d9202de/original.pdf"
+        },
+        {
+          "name": "Oven controller service data sheet • F15 self-check entry",
+          "url": "https://content.syndigo.com/asset/ebbe06c8-80dd-4dd9-8b84-0905e400d78f/original.pdf"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "What should I record before calling about F15?",
+          "a": "Record the complete model number, the displayed code and whether heating changed. These details let the technician select the correct fault table."
+        },
+        {
+          "q": "Does F15 mean I need a new relay board?",
+          "a": "F15 has different definitions across control platforms. The model-specific service sheet and diagnosis determine which part, if any, needs replacement."
+        }
+      ]
     },
     {
       "id": "frigidaire-oven-f92",

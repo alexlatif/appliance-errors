@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 const title = 'Privacy Policy — ApplianceErrors.com';
 const description = 'How ApplianceErrors.com handles cookies, analytics, and third-party advertising data.';
-const updated = '2026-06-10';
+const updated = '2026-12-08';
 ---
 <BaseLayout {title} {description}>
   <article class="max-w-3xl mx-auto px-4 py-12 prose prose-gray">
@@ -66,6 +66,12 @@ const updated = '2026-06-10';
       tool to understand which pages are most useful. Analytics data is
       aggregated and not used to identify individuals.
     </p>
+
+    {import.meta.env.PUBLIC_APPLIANCE_POSTHOG_KEY && <section aria-labelledby="guide-statistics">
+      <h3 id="guide-statistics">Guide usage statistics</h3>
+      <p>If you allow it, our self-hosted PostHog service records the guides you open, the referring website and how long you spend on a page. It uses a session identifier in this browser tab. Your choice is saved on this device. You can turn it off here at any time. We respect Do Not Track and Global Privacy Control.</p>
+      <label><input id="guide-analytics-consent" type="checkbox" /> Allow guide usage statistics</label>
+    </section>}
 
     <h2>5. Children</h2>
     <p>

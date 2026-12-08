@@ -1,6 +1,10 @@
 {
   "_note": "Hand-curated <title>/<meta description> overrides for CTR harvesting on page-1 pages. Keys: codePages by errorCode.id, errorPages by normalized disambig slug. Absent key = template default. Keep titles ≤60 chars, accurate to error-codes.json meanings. Log every change in docs/experiment-log.md.",
   "codePages": {
+    "bosch-dishwasher-e05": {
+      "title": "Bosch Dishwasher E05: Wash-Arm Diverter Circuit Fault",
+      "description": "Bosch identifies E05 as a wash-arm diverter circuit fault. Check the full E-Nr, follow the Bosch reset guidance and arrange service if the code returns."
+    },
     "lg-dryer-cl": {
       "title": "LG Dryer CL Display: How to Identify Control Lock",
       "description": "CL means the dryer controls are locked. Match the lock button to your LG model and check how to release it before changing settings."

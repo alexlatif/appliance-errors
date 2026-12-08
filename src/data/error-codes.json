@@ -18182,59 +18182,46 @@
       "appliance": "dishwasher",
       "code": "E05",
       "aliases": [],
-      "meaning": "Water shortage — insufficient water entering dishwasher",
-      "detail": "During the fill phase the control monitors flow and expected water-level rise via the flow meter and level sensing. When water arrives too slowly or not at all within the timed window, E05 fires and the cycle pauses or aborts to protect the circulation pump from running dry. Unlike leak-related codes such as E15, E05 points upstream to supply restriction — a throttled valve, kinked hose, clogged inlet mesh, or a failed inlet valve solenoid rather than water already inside the tub.",
+      "meaning": "wash-arm diverter circuit fault",
+      "detail": "Bosch US lists E05 as a fault in the main control board circuit that operates the wash-arm diverter. The diverter routes wash water between the spray arms. The display alone cannot identify a replacement part.",
       "severity": "medium",
-      "category": "water_supply",
+      "category": "control_board",
       "causes": [
         {
-          "description": "Water supply valve under sink closed or partially closed",
-          "frequency": 45
-        },
-        {
-          "description": "Inlet hose kinked",
-          "frequency": 30
-        },
-        {
-          "description": "Water inlet valve solenoid failure",
-          "frequency": 15
-        },
-        {
-          "description": "Inlet mesh filter blocked with scale",
-          "frequency": 10
+          "description": "Bosch identifies a fault in the wash-arm diverter circuit on the main control board."
         }
       ],
       "fixes": [
         {
-          "title": "Check supply valve",
-          "description": "Confirm under-sink valve is fully open."
+          "title": "Check the full display and model number",
+          "description": "Record E05 and the full E-Nr from the rating plate. Use the fault table for that model if its code format differs."
         },
         {
-          "title": "Inspect inlet hose",
-          "description": "Check for kinks from the wall to the dishwasher."
-        },
-        {
-          "title": "Clean inlet mesh filter",
-          "description": "Unscrew the hose from the dishwasher and clean the small mesh filter inside the inlet port."
-        },
-        {
-          "title": "Test and replace inlet valve",
-          "description": "Test solenoid for continuity. Should read 200–500 ohms.",
-          "parts": [
-            "Bosch inlet valve ($40–$80)"
-          ]
+          "title": "Follow the Bosch reset guidance",
+          "description": "Bosch US advises switching the dishwasher circuit breaker off for 30 seconds, then switching it back on. If the code returns, contact Bosch service with the E-Nr and displayed code."
         }
       ],
-      "diy_difficulty": "easy",
+      "diy_difficulty": "pro_only",
       "cost_lo": 0,
       "cost_hi": 80,
       "pro_cost_lo": 120,
       "pro_cost_hi": 250,
-      "reset_instructions": "Restore water supply and press Start to resume.",
+      "reset_instructions": "For E05 on the Bosch US list, switch the dishwasher circuit breaker off for 30 seconds and restore power. Arrange service if E05 remains or returns.",
       "related_codes": [],
-      "when_to_call_pro": "If water supply is confirmed good and error persists, inlet valve replacement is needed.",
-      "models_affected": "Bosch dishwashers across the 300/500/800 and Benchmark series, including models such as SHEM63W55N, SHPM65Z55N, SHXM4AY55N, SHEM3AY55N, SHP878ZD5N, and SHX878ZD5N",
-      "real_world_notes": "Owners commonly report E05 appearing after plumbing work under the sink or after the dishwasher has been moved, when the supply valve was left partly closed or the hose got pinched. A frequent quick win is simply reopening the shut-off valve fully, and where hard water is an issue, cleaning the small inlet mesh filter often clears it."
+      "when_to_call_pro": "Contact Bosch if E05 persists after the documented reset. Give service the full E-Nr and displayed code.",
+      "models_affected": "Bosch dishwashers using the E05 definition in the US support table. Confirm the full E-Nr and the exact code format in the model documentation.",
+      "references": [
+        {
+          "name": "Bosch US dishwasher error codes, E05",
+          "url": "https://www.bosch-home.com/us/owner-support/error-codes/dishwashers/"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Does Bosch E05 mean the water inlet valve needs replacing?",
+          "a": "Bosch US identifies a wash-arm diverter circuit fault for E05. The code alone does not identify a failed valve or board. Match the definition to the full E-Nr before arranging service."
+        }
+      ]
     },
     {
       "id": "bosch-oven-e002",

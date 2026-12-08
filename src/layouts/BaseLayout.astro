@@ -301,7 +301,8 @@ const ADSENSE_CLIENT = 'ca-pub-9323140183656137'; // hardcoded — must appear o
   import { guideAction } from '../scripts/guide-action';
   const page = location.pathname;
   const guide = /^\/brands\/[^/]+\/[^/]+\/[^/]+\/$/.test(page);
-  if (guide) guideAction('guide_opened',{guide_id:page});
+  const modelGuide = /^\/models\/[^/]+\/[^/]+\/$/.test(page);
+  if (guide || modelGuide) guideAction('guide_opened',{guide_id:page});
   if (location.origin === 'https://applianceerrors.com' && matchMedia('(max-width: 767px)').matches && Math.random() < 0.25) {
     const page_family = /\/(diagnostic-mode|reset)\/$/.exec(page)?.[1] ?? (guide ? 'code' : page.split('/')[1] || 'home');
     import('web-vitals').then(({onLCP,onINP,onCLS}) => {

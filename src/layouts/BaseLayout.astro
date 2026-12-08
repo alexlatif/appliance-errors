@@ -203,22 +203,29 @@ const ADSENSE_CLIENT = 'ca-pub-9323140183656137'; // hardcoded — must appear o
   </footer>
   <script>
     // Lazy header search — fetches index on first keystroke
-    let searchIndex: {b:string;bs:string;a:string;as:string;c:string;m:string;sev:string;u:string}[] | null = null;
+    import {type IndexEntry, norm, score} from '../utils/search-match';
+    import {guideAction} from '../scripts/guide-action';
+    let indexLoad: Promise<IndexEntry[]> | undefined;
+    let active: IndexEntry[] = [];
+    let rendered = '', lastSubmitted = '';
     const sev = {low:'🟢',medium:'🟡',high:'🔴',critical:'⛔'} as Record<string,string>;
 
-    function norm(s: string) { return s.toLowerCase().replace(/[-_\s]/g,''); }
 
-    function renderHeaderResults(results: typeof searchIndex, q: string) {
+    function renderHeaderResults(results: IndexEntry[]) {
       const box = document.getElementById('header-search-results');
       const list = document.getElementById('header-results-list');
       if (!box || !list || !results) return;
-      if (results.length === 0) { box.classList.add('hidden'); return; }
+      if (!results.length) {
+        list.textContent = 'No matching code or supported model.';
+        box.classList.remove('hidden');
+        return;
+      }
       list.innerHTML = results.slice(0,8).map(item => `
         <a href="${item.u}" class="flex items-center gap-3 px-3 py-2.5 hover:bg-blue-50 border-b border-gray-100 last:border-0">
           <div class="w-10 h-8 bg-blue-600 text-white rounded flex items-center justify-center font-bold text-xs flex-shrink-0">${item.c}</div>
           <div class="flex-1 min-w-0">
             <div class="font-medium text-gray-900 text-sm">${item.b} ${item.a} — ${item.c}</div>
-            <div class="text-gray-500 text-xs truncate">${sev[item.sev]||''} ${item.m}</div>
+            <div class="text-gray-500 text-xs truncate">${item.sev ? sev[item.sev] || '' : ''} ${item.m}</div>
           </div>
         </a>`).join('');
       box.classList.remove('hidden');
@@ -226,30 +233,41 @@ const ADSENSE_CLIENT = 'ca-pub-9323140183656137'; // hardcoded — must appear o
 
     async function headerSearch(q: string) {
       if (!q.trim()) { document.getElementById('header-search-results')?.classList.add('hidden'); return; }
-      if (!searchIndex) {
-        try { searchIndex = await fetch('/search-index.json').then(r=>r.json()); } catch { return; }
-      }
-      const qn = norm(q);
-      const seen = new Set<string>();
-      const out: (typeof searchIndex[0])[] = [];
-      for (const item of searchIndex!) {
-        if (seen.has(item.u)) continue;
-        const score = norm(item.c)===qn ? 100 : norm(item.c).startsWith(qn) ? 80 :
-          norm(item.b+item.c).includes(qn) ? 60 : norm(item.m).includes(qn) ? 40 : 0;
-        if (score > 0) { out.push(item); seen.add(item.u); }
-      }
-      out.sort((a,b)=> {
-        const sa = norm(a.c)===qn?100:norm(a.c).startsWith(qn)?80:norm(a.b+a.c).includes(qn)?60:40;
-        const sb = norm(b.c)===qn?100:norm(b.c).startsWith(qn)?80:norm(b.b+b.c).includes(qn)?60:40;
-        return sb-sa;
-      });
-      renderHeaderResults(out, q);
+      const key = norm(q);
+      indexLoad ??= Promise.all([
+        fetch('/search-index.json').then(r=>{if(!r.ok) throw Error(); return r.json();}),
+        import('../utils/model-search').then(m=>m.modelIndex),
+      ]).then(([codes, models])=>[...models,...codes]);
+      let records;
+      try { records = await indexLoad; } catch { indexLoad = undefined; return; }
+      if ((document.getElementById('header-search-input') as HTMLInputElement).value !== q) return;
+      active = records.map(item=>({item,rank:score(item,key)})).filter(r=>r.rank>0)
+        .sort((a,b)=>b.rank-a.rank).map(r=>r.item);
+      rendered = q;
+      renderHeaderResults(active);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       const inp = document.getElementById('header-search-input') as HTMLInputElement|null;
       if (!inp) return;
-      inp.addEventListener('input', e => headerSearch((e.target as HTMLInputElement).value));
+      function submit() {
+        if (!rendered || rendered !== inp!.value || rendered === lastSubmitted) return;
+        lastSubmitted = rendered;
+        const hit = active.find(item=>[item.c,...(item.aliases??[])].some(v=>norm(v)===norm(rendered)));
+        guideAction('search_submitted',{surface:'header',catalog_term:hit?.c??'unmatched',result_count:active.length});
+        if (!active.length) guideAction('search_zero_results',{surface:'header',result_count:0});
+      }
+      inp.addEventListener('input', () => { lastSubmitted = ''; void headerSearch(inp.value); });
+      inp.addEventListener('keydown', async e => { if(e.key==='Enter'){ await headerSearch(inp.value); submit(); }});
+      document.getElementById('header-results-list')?.addEventListener('click', e => {
+        const path=(e.target as Element).closest('a')?.pathname;
+        const hit=active.find(item=>item.u===path);
+        if (!hit) return;
+        submit();
+        const props={surface:'header',catalog_term:hit.c,guide_id:hit.u,result_count:active.length};
+        guideAction('site_search_click',props);
+        if(hit.model) guideAction('model_selected',props);
+      });
       inp.addEventListener('keydown', e => { if(e.key==='Escape') { document.getElementById('header-search-results')?.classList.add('hidden'); inp.blur(); }});
       document.addEventListener('click', e => {
         const wrap = document.getElementById('header-search-wrap');

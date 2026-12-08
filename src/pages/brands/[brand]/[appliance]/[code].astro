@@ -319,7 +319,7 @@ const costSaving = errorCode.pro_cost_lo - errorCode.cost_lo;
             <a href={crossBrandPageUrl} class="text-brand-600 hover:underline ml-1">See every brand that shows {errorCode.code} →</a>
           )}
         </p>
-        <div class="grid sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {crossBrandCodes.map(rc => {
             const rcBrand = getBrand(rc.brand);
             const rcApp = getApplianceType(rc.appliance);

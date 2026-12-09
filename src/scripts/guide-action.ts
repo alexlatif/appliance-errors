@@ -4,6 +4,7 @@ export const actionFields = {
   site_search_click: ['surface','catalog_term','guide_id','result_count'],
   model_selected: ['surface','catalog_term','guide_id'],
   guide_opened: ['guide_id'],
+  retailer_outbound: ['retailer','guide_id'],
   feedback_prompt_view: ['guide_id'],
   fix_feedback: ['guide_id','code_id','vote'],
   fix_feedback_reason: ['guide_id','code_id','reason'],

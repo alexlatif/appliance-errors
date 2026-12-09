@@ -284,9 +284,7 @@ const ADSENSE_CLIENT = 'ca-pub-9323140183656137'; // hardcoded — must appear o
     if (!a || location.origin !== 'https://applianceerrors.com' || typeof gtag !== 'function') return;
     try {
       var url = new URL(a.href, location.href);
-      if (/partselect|repairclinic|amazon\./.test(url.hostname)) {
-        gtag('event', 'retailer_outbound', { retailer: url.hostname, guide_id: location.pathname });
-      } else if (a.closest('#search-container')) {
+      if (a.closest('#search-container')) {
         return; // The search component records the selected catalog entry.
       } else if (url.hostname === location.hostname && url.pathname !== location.pathname) {
         var sec = a.closest('section[id], nav, footer, header');
@@ -298,6 +296,7 @@ const ADSENSE_CLIENT = 'ca-pub-9323140183656137'; // hardcoded — must appear o
 </script>
 <script>
   import "../scripts/guide-analytics";
+  import "../scripts/retailer-click";
   import { guideAction } from '../scripts/guide-action';
   const page = location.pathname;
   const guide = /^\/brands\/[^/]+\/[^/]+\/[^/]+\/$/.test(page);

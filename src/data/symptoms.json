@@ -19,20 +19,45 @@
       ]
     },
     {
-      "slug": "washer-wont-start", "appliance": "washer",
+      "slug": "washer-wont-start",
+      "appliance": "washer",
       "name": "Washer Won't Start",
       "h1": "Washer Won't Start or Turn On: Causes and Fixes",
-      "answer": "A washer that won't start is usually a power, door-lock, or control issue. Confirm the outlet has power, the door/lid is fully latched (machines won't start until the lock confirms), and that Control Lock or a delay-start timer isn't engaged. A 60-second power cycle clears many soft control faults.",
-      "categories": ["power", "door", "door_lock", "control_panel", "control_board", "control", "settings"],
+      "answer": "If the display lights up but the washer stays quiet, note the model, the panel lights and what happens after Start. A normal sensing pause on a GE top-loader and a locked Whirlpool front-load control panel can look like the same fault.",
+      "categories": [
+        "power",
+        "door",
+        "door_lock",
+        "control_panel",
+        "control_board",
+        "control",
+        "settings"
+      ],
       "checks": [
-        "Confirm power: test the outlet, check the breaker, and avoid extension cords (washers need a dedicated circuit).",
-        "Fully close the door/lid until the lock clicks — most washers won't start with the lock unconfirmed.",
-        "Check for Control Lock / Child Lock — hold the labeled button 3 seconds to toggle it off.",
-        "Cancel any Delay Start that may be counting down.",
-        "Power-cycle: unplug for 60 seconds to clear soft control faults before suspecting the board."
+        "Record the full model number and any displayed code. If the panel stays dark, consult the power checks in that model’s owner’s manual. A dark panel alone cannot identify a failed part.",
+        "On GE top-load washers in the GTW750, GTW685 and GTW680 families with the documented electronic controls, two short fills and a pause of about ten seconds are a normal startup sequence. If you opened the lid during that pause, close it and press Start again.",
+        "On a Whirlpool front-loader showing LoC or LC, find the Control Lock key identified in its manual. Some panels use a second function on another key. Close the door fully and follow the Start-button countdown if your panel shows one.",
+        "If the same code returns or the washer still will not start, record the sequence and contact the manufacturer with the model number. Leave the door and lid safety switches intact."
       ],
       "faqs": [
-        { "q": "Why won't my washer turn on at all?", "a": "No lights at all points to power: dead outlet, tripped breaker, or a failed line filter/control board. Lights but no start usually means the door lock isn't confirming or Control Lock is on." }
+        {
+          "q": "Why does my GE top-load washer stop just after it starts filling?",
+          "a": "On the supported GTW750, GTW685 and GTW680 controls, the initial fill includes a short pause. Check the sequence against your model manual before treating the pause as a fault."
+        },
+        {
+          "q": "What should I record before arranging a repair?",
+          "a": "Write down the complete model, whether the panel lights up, what happens when you press Start, and the exact code or indicator. These details distinguish a control setting from a fault that needs service."
+        }
+      ],
+      "references": [
+        {
+          "name": "GE top-load washer startup sequence and model families",
+          "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=35948"
+        },
+        {
+          "name": "Whirlpool front-load washer startup and Control Lock guidance",
+          "url": "https://producthelp.whirlpool.com/Laundry/Washers/Front_Load_Washers/Not_Starting_or_Not_Operating/Not_Starting_or_Not_Operating/Not_Starting_or_Not_Operating_-_Front_Load_Washer"
+        }
       ]
     },
     {

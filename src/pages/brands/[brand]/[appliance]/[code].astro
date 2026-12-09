@@ -63,7 +63,7 @@ const crossBrandPageUrl = `/error/${codeKey.toLowerCase()}/`;
 const brandSources = errorCode.references ?? sourcesForBrand(brandSlug!);
 const serviceOnly = errorCode.diy_difficulty === 'pro_only' && Boolean(errorCode.references?.length);
 const reviewedStatus = errorCode.category === 'normal' && Boolean(errorCode.references?.length);
-const showRepairEstimates = !serviceOnly && !reviewedStatus;
+const showRepairEstimates = !serviceOnly && !reviewedStatus && !errorCode.owner_checks_only;
 const lastVerified = verifiedDate(errorCode);
 const lastVerifiedHuman = verifiedDateHuman(errorCode);
 const appName = appType?.name ?? appSlug!;
@@ -91,7 +91,7 @@ const description = override?.description ?? (serviceOnly ? errorCode.meaning : 
 
 const schemas = [
   faqSchema(errorCode, brandName, appName),
-  ...(!serviceOnly ? [howToSchema(errorCode, brandName, appName)] : []),
+  ...(!serviceOnly && !errorCode.owner_checks_only ? [howToSchema(errorCode, brandName, appName)] : []),
   breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Brands', url: '/brands/' },
@@ -183,7 +183,7 @@ const costSaving = errorCode.pro_cost_lo - errorCode.cost_lo;
         <li><a href="#what-it-means" class="text-brand-600 hover:underline">What this error means</a></li>
         <li><a href="#causes" class="text-brand-600 hover:underline">Common causes</a></li>
         <li><a href="#how-to-fix" class="text-brand-600 hover:underline">Step-by-step fix</a></li>
-        <li><a href="#reset" class="text-brand-600 hover:underline">How to reset</a></li>
+        <li><a href="#reset" class="text-brand-600 hover:underline">{errorCode.owner_checks_only ? 'If the display returns' : 'How to reset'}</a></li>
         <li><a href="#when-to-call-pro" class="text-brand-600 hover:underline">When to call a pro</a></li>
         <li><a href="#faqs" class="text-brand-600 hover:underline">FAQs</a></li>
       </ol>
@@ -225,7 +225,7 @@ const costSaving = errorCode.pro_cost_lo - errorCode.cost_lo;
     <!-- Fix steps -->
     <section id="how-to-fix" class="mb-10">
       <h2 class="text-2xl font-bold text-gray-900 mb-2">
-        How to Fix {brandName} {appName} Error Code {errorCode.code}
+        {errorCode.owner_checks_only ? `What to check for ${errorCode.code}` : `How to Fix ${brandName} ${appName} Error Code ${errorCode.code}`}
       </h2>
       <div class="flex flex-wrap gap-3 mb-5">
         <DifficultyBadge difficulty={errorCode.diy_difficulty} />
@@ -244,14 +244,14 @@ const costSaving = errorCode.pro_cost_lo - errorCode.cost_lo;
     <!-- Reset instructions -->
     <section id="reset" class="mb-10">
       <h2 class="text-2xl font-bold text-gray-900 mb-3">
-        How to Reset Error Code {errorCode.code}
+        {errorCode.owner_checks_only ? `What to do if ${errorCode.code} returns` : `How to Reset Error Code ${errorCode.code}`}
       </h2>
       <div class="bg-gray-50 border border-gray-200 rounded-xl p-5">
         <p class="text-gray-700 leading-relaxed">{errorCode.reset_instructions}</p>
       </div>
-      <p class="text-sm text-gray-500 mt-3">
+      {!errorCode.owner_checks_only && <p class="text-sm text-gray-500 mt-3">
         Note: If the error returns after resetting, the underlying issue has not been resolved. Work through the fix steps above.
-      </p>
+      </p>}
       {(procedureExists || symptomLink) && (
         <div class="mt-4 flex flex-wrap gap-3 text-sm">
           {procedureExists && (

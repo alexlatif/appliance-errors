@@ -237,13 +237,28 @@
         "notes": "Linear-compressor-era models (2014–2020) with cooling loss but no codes may have a sealed-system issue — that diagnosis needs gauges and a technician, but it is often covered by LG's 10-year compressor warranty."
       },
       "reset": {
-        "summary": "Power-cycle at the breaker or plug for 60 seconds; allow hours for temperatures to stabilize before re-judging.",
+        "title": "LG Refrigerator Reset: OFF Display or a Fault Code?",
+        "heading": "LG refrigerator reset by display and control panel",
+        "description": "Identify an OFF display, check the LG panel generation and distinguish Showroom Mode from a refrigerator fault before choosing a reset.",
+        "summary": "If the lights work and the refrigerator displays O F F, LG identifies Demo or Display Mode. Cooling is disabled in that mode. If the display shows a different code, look it up before clearing it.",
         "steps": [
-          "Unplug the refrigerator for 60 seconds, then restore power.",
-          "Expect a compressor restart delay of several minutes (normal).",
-          "Re-check after 2–4 hours of run time — a code that returns indicates a real fault."
+          "Copy the complete model and the letters on the display. If the display says O F F, open LG’s Demo Mode instructions and match your model year and button layout.",
+          "Use the panel-specific procedure in the LG guide. On a successful exit, the temperature settings reappear. A different code needs the matching fault instructions.",
+          "If the unit remains warm or displays a fault after the correct settings return, record the temperatures and contact LG support for that model."
         ],
-        "notes": "After defrosting an iced evaporator with a power-off thaw (24–48h with doors open and towels down), the fan codes usually stay away only if the root defrost fault is also fixed."
+        "notes": "A filter reminder and Demo Mode are different functions. Check the named indicator before using a button sequence.",
+        "sources": [
+          [
+            "LG USA refrigerator Demo Mode guide with panel-specific instructions",
+            "https://www.lg.com/us/support/help-library/lg-refrigerator-how-to-disable-demo-mode-CT10000021-1337637756594"
+          ]
+        ],
+        "faqs": [
+          {
+            "q": "Why is the LG refrigerator lit but showing OFF?",
+            "a": "LG says the refrigerator and freezer stop cooling in Demo Mode while the panel and lights continue to work. Match the model and panel generation to the manufacturer’s exit instructions."
+          }
+        ]
       },
       "faqs": [
         { "q": "Why does my LG fridge show Er rF after a power outage?", "a": "The fridge fan may be temporarily iced or the controller flagged a stall during the outage. Power-cycle 60 seconds and watch for 2–4 hours. If Er rF returns, the evaporator fan or its icing problem needs attention." }
@@ -333,14 +348,32 @@
     {
       "brand": "whirlpool", "appliance": "refrigerator",
       "diagnostic": {
-        "summary": "Whirlpool refrigerators with dispensers show codes (PO, CF, SY EF…) on the dispenser display; service diagnostics are entered from the dispenser buttons.",
+        "title": "Whirlpool Refrigerator Diagnostic Mode: Find Your Tech Sheet",
+        "description": "Use the full Whirlpool refrigerator model number to find its control-specific service sheet. Identify a displayed warning before starting a diagnostic test.",
+        "heading": "Whirlpool refrigerator diagnostics by model and tech sheet",
+        "summary": "Whirlpool assigns service-mode entry and test numbers to the refrigerator’s technical sheet. Whirlpool’s ServiceMatters lookup accepts the complete model number, including the final revision digit.",
         "steps": [
-          "Read the code from the dispenser display. PO = power outage notice (informational); SY EF = evaporator fan fault (cooling at risk).",
-          "Service mode on most dispenser models: the entry combination is model-specific (commonly holding two dispenser buttons together for several seconds) — the tech sheet behind the lower front grille documents it.",
-          "For SY EF: open the freezer, remove the back panel, and check whether the evaporator fan is iced or jammed — icing from a failed defrost cycle is the leading cause.",
-          "For no-code cooling loss: check the condenser coils (under/behind) and the condenser fan before anything else."
+          "Copy the complete model from the rating label and photograph the exact display. Note which compartment is affected and whether the refrigerator still cools.",
+          "Follow Whirlpool’s technical-sheet lookup below. Choose Limited Access on ServiceMatters, enter the full model, then open its tech sheet. Some older appliances were supplied with a printed sheet.",
+          "Check the document number before interpreting a service test. For example, sheet W11394619 starts at Service Test 1 and requires the control to be out of lockout. That numbering belongs to the named sheet."
         ],
-        "notes": "PO clears by pressing the confirm button shown on the display — it just tells you power was lost. Food-safety judgment matters more than the code."
+        "notes": "Whirlpool directs service-mode and component tests to trained personnel. Retain the fault display and sheet number for the technician.",
+        "sources": [
+          [
+            "Whirlpool service sheet lookup, complete model and Limited Access",
+            "https://producthelp.whirlpool.com/FAQ/Where_Can_I_Find_the_Tech_Sheet_for_My_Appliance%3F"
+          ],
+          [
+            "Whirlpool sheet W11394619, service diagnostics section",
+            "https://www.whirlpool.com/content/dam/global/documents/202007/tech-sheet-w11394619-reva.pdf#page=2"
+          ]
+        ],
+        "faqs": [
+          {
+            "q": "Where can I find my Whirlpool refrigerator’s diagnostic instructions?",
+            "a": "Whirlpool directs owners to the model-specific technical literature on ServiceMatters. Search with the complete model number and match the sheet to the appliance before interpreting a test."
+          }
+        ]
       },
       "reset": {
         "summary": "Confirm PO notices on the display; other codes reset via a 60-second power-cycle.",
@@ -648,15 +681,33 @@
     {
       "brand": "kenmore", "appliance": "dishwasher",
       "diagnostic": {
-        "summary": "Kenmore 665-prefix dishwashers are Whirlpool-built and use the same F#E# codes, Clean-light blink patterns, and 1-2-3 service-mode entry.",
-        "steps": [
-          "Confirm the 665 prefix on the model plate (door edge).",
-          "Read codes from the display, or count Clean-light blinks: F value, pause, E value, repeat.",
-          "Enter service mode: press any three buttons (not Start/Cancel) in the pattern 1-2-3, 1-2-3, 1-2-3 within ~8 seconds — all lights come on and a component-by-component test cycle runs.",
-          "The tech sheet behind the kick plate decodes every F/E pair for your control."
-        ],
-        "notes": "Parts cross-reference directly to Whirlpool equivalents and are usually cheaper searched under the Whirlpool part number."
-      },
+                      "title": "Kenmore 665 Dishwasher Diagnostics: Read the Panel Lights",
+                      "heading": "Kenmore 665 dishwasher diagnostics by light pattern",
+                      "summary": "Start with the full 665 model number, the light name and its blink pattern. A Clean light blinking seven times and a slowly blinking Start/Resume light point to different conditions in the Sears 665 guide.",
+                      "steps": [
+                        "Read the complete model number from the door area. The Ultra Wash manual shows separate panel layouts for the 665.1372 and 665.1373 families, among others. Match the controls before interpreting a light.",
+                        "Count repeated Clean flashes between pauses. On the controls in the Sears chart, seven Clean flashes indicate that the control did not see the expected rise in water temperature.",
+                        "If Start/Resume blinks slowly after the door was opened or power was interrupted, consult the resume instructions for your model. Record any recurring pattern before clearing it."
+                      ],
+                      "notes": "A 665 prefix alone does not identify a service-entry sequence. Use the matching technical sheet for a component test. Internal heater and control checks are service work.",
+                      "sources": [
+                        [
+                          "Kenmore Ultra Wash use and care guide, control panels on page 7",
+                          "https://c.searspartsdirect.com/doc/L0608086#page=7"
+                        ],
+                        [
+                          "Sears PartsDirect 665 dishwasher light-pattern chart",
+                          "https://www.searspartsdirect.com/diy/error-codes/dishwasher-repair/1234583/kenmore-665-model-dishwasher/app"
+                        ]
+                      ],
+                      "faqs": [
+                        {
+                          "q": "Do all Kenmore 665 dishwashers use the same diagnostic buttons?",
+                          "a": "Kenmore documents multiple control layouts. Match the entire model number and panel to the appropriate technical sheet before selecting a service sequence."
+                        }
+                      ],
+                      "description": "Match your Kenmore 665 panel and distinguish seven Clean flashes from a slow Start/Resume blink before choosing a diagnostic procedure."
+                    },
       "reset": {
         "summary": "Cancel/Drain, then a 60-second breaker cycle if needed.",
         "steps": [
@@ -673,15 +724,33 @@
     {
       "brand": "frigidaire", "appliance": "dishwasher",
       "diagnostic": {
-        "summary": "Frigidaire dishwashers show i-codes on the display; the leak (i30) and drain (i20) codes cover most service calls.",
-        "steps": [
-          "Read the i-code from the display (i10 fill, i20 drain, i30 leak, i50 heat/relay, i60 temperature).",
-          "i20: clean the fine filter and glass trap in the sump, then verify the drain path (air gap, disposer loop).",
-          "i30: water in the base pan — remove the kick plate, dry the pan, and find the source. The unit stays disabled while the pan is wet.",
-          "Service/test mode entry varies by control revision; the tech sheet in the door panel or behind the kick plate documents it."
-        ],
-        "notes": "i-codes carried over to many Electrolux-built models (same parent) — documentation interchanges between the brands."
-      },
+                      "title": "Frigidaire Dishwasher Diagnostic Mode for FGID2466QD0A",
+                      "heading": "Frigidaire dishwasher diagnostics by control panel",
+                      "summary": "On FGID2466QD0A, Frigidaire calls diagnostic mode the Water/Service Test. The parts catalog identifies service sheet 808463501. If the panel already shows a code, record it before anyone starts a test.",
+                      "steps": [
+                        "Read the full product number from the dishwasher label. FGID2466QD0A is the model documented here. A matching brand and similar-looking panel are insufficient to select a test.",
+                        "Read the display in its current state. On this control PF indicates a power interruption, CL asks for the door to be closed and latched, and Uo indicates the drying vent stayed open.",
+                        "The Water/Service Test runs components including the fill valve, wash motor and heater. Frigidaire addresses the sheet to trained service personnel. Give the technician your product number, displayed code and cycle stage."
+                      ],
+                      "notes": "For a different product number, use its own data sheet. Control Lock, normal cycle selection and the service test are separate panel functions.",
+                      "sources": [
+                        [
+                          "Frigidaire FGID2466QD0A parts catalog, service sheet number",
+                          "https://assets.ajmadison.com/ajmadison/itemdocs/frigidaire_dishwasher_FGID2466QD_partsmanual.pdf"
+                        ],
+                        [
+                          "Frigidaire 808463501 Rev B, display codes and Water/Service Test",
+                          "https://www.partselect.com/assets/manuals/536C738F96E273287E66DB0676D32340D4CBB38D.pdf#page=1"
+                        ]
+                      ],
+                      "faqs": [
+                        {
+                          "q": "Which sheet identifies the FGID2466QD0A diagnostic cycle?",
+                          "a": "The Frigidaire parts catalog lists sheet 808463501. Its Water/Service Test chart identifies which components run and which display codes the control can show."
+                        }
+                      ],
+                      "description": "Find the FGID2466QD0A service sheet and identify PF, CL and Uo before running or requesting a dishwasher diagnostic test."
+                    },
       "reset": {
         "summary": "Cancel first; breaker-cycle for 60 seconds for stubborn codes; i30 needs a dry pan.",
         "steps": [
@@ -724,15 +793,33 @@
     {
       "brand": "kitchenaid", "appliance": "dishwasher",
       "diagnostic": {
-        "summary": "KitchenAid dishwashers are Whirlpool-platform machines: blink-coded faults and the 1-2-3 service-mode entry apply.",
-        "steps": [
-          "Read codes as blink pairs (most KitchenAid models flash the Clean/Complete LED: first number, pause, second number — e.g. 7-1 heater).",
-          "Enter service diagnostics: press any three buttons (not Start/Cancel) 1-2-3, 1-2-3, 1-2-3 within ~8 seconds; all LEDs light and the test cycle steps through each component.",
-          "7-1 (heater) stops the dry cycle: the heater is metered for continuity at the sump, accessible from below with the unit pulled.",
-          "The tech sheet pouch behind the kick plate maps all blink pairs for your control."
-        ],
-        "notes": "Premium badge, Whirlpool internals — parts and procedures interchange with Whirlpool/Maytag equivalents."
-      },
+                      "title": "KitchenAid Dishwasher Diagnostics: KDTE204DSS0 Tech Sheet",
+                      "heading": "KitchenAid dishwasher diagnostics for KDTE204DSS0",
+                      "summary": "For KDTE204DSS0, look for English tech sheet W10543820. The last digit belongs to the model number. Use the complete number to distinguish the sheet for your dishwasher from a guide for another KitchenAid control.",
+                      "steps": [
+                        "Copy the model exactly as printed, including the final zero in KDTE204DSS0. Record any flashing light or displayed code before interrupting the cycle.",
+                        "The model catalog identifies W10543820 as the English tech sheet and W10579120 as the owner’s guide. Use the owner’s guide for the normal start, resume and cancel functions.",
+                        "For a diagnostic cycle, give the technician the model number, the sheet number and the recorded light pattern. Service diagnostics can run pumps and heaters."
+                      ],
+                      "notes": "The KitchenAid tall-tub service job aid documents how service diagnostics work on its platform. It cannot establish a button sequence for a different panel.",
+                      "sources": [
+                        [
+                          "KDTE204DSS0 model catalog, English literature and tech sheet references",
+                          "https://lookup.allbrandonline.com/lookup/229739"
+                        ],
+                        [
+                          "KitchenAid tall-tub service job aid, service diagnostics section",
+                          "https://www.kitchenaid.com/content/dam/global/documents/201906/jobaid-w10573282.pdf#page=90"
+                        ]
+                      ],
+                      "faqs": [
+                        {
+                          "q": "Which diagnostic sheet belongs to KitchenAid KDTE204DSS0?",
+                          "a": "The model catalog lists W10543820 in English and W10543821 in French. Use the document matching the full model and panel before selecting a service test."
+                        }
+                      ],
+                      "description": "Identify the KDTE204DSS0 technical sheet, match the panel and distinguish normal cycle controls from service diagnostics."
+                    },
       "reset": {
         "summary": "Cancel/Drain, then a breaker power-cycle.",
         "steps": [

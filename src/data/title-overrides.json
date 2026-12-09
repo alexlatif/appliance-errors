@@ -22,8 +22,8 @@
       "description": "On an ES 630B oven control, F15 indicates a control-to-relay communication fault. Other controls use F15 for a self-check. Match the service sheet to your model."
     },
     "ge-washer-e64": {
-      "title": "GE Washing Machine E64 Error: Failed Heater — DIY Fix",
-      "description": "E64 means the heating element has an open circuit. How to test the heater, the replacement part, and repair cost for GE washers."
+      "title": "GE Front-Load Washer E64: Door Signal During a Cycle",
+      "description": "The washer detected an open-door signal during a running cycle. On these washers the control monitors the door-lock switch."
     },
     "samsung-washer-be2": {
       "title": "Samsung Washer bE2: Stuck Button Error — Easy Fix",
@@ -52,6 +52,54 @@
     "samsung-refrigerator-85e": {
       "title": "Samsung Fridge 85E: Low Voltage Error — What to Do",
       "description": "85E means the compressor supply voltage is too low. Power checks to run first, when it self-clears, and when to call a pro."
+    },
+    "maytag-washer-f7e3": {
+      "title": "Maytag Washer F7E3: Basket Engaged During Wash",
+      "description": "The basket did not change between wash and spin as expected. The fault table distinguishes a basket shifting problem from F7E7, the separate speed fault."
+    },
+    "maytag-washer-f7e7": {
+      "title": "Maytag Washer F7E7: Target Speed Fault",
+      "description": "The motor did not reach the requested speed. Maytag separates a speed fault from the F7E3 basket engagement fault."
+    },
+    "samsung-washer-ap": {
+      "title": "Samsung Washer AP Display During SmartThings Setup",
+      "description": "AP is the Wi-Fi pairing display during SmartThings setup. A compatible washer displays AP while it is ready to register in SmartThings."
+    },
+    "frigidaire-dishwasher-uo": {
+      "title": "Frigidaire Dishwasher UO: Vent Stuck Open on FGID2466QD0A",
+      "description": "The control detected that the drying vent stayed open. The display uses Uo for a vent stuck open."
+    },
+    "samsung-washer-4c": {
+      "title": "Samsung Washer 4C or 4E: Water Fill Checks",
+      "description": "Water supply not detected. Start by matching every character on the display."
+    },
+    "lg-dryer-d80": {
+      "title": "LG Dryer d80 Flow Sense: Where to Check Airflow",
+      "description": "Flow Sense detected restricted exhaust airflow. LG places d80, d90 and d95 in its exhaust restriction guidance."
+    },
+    "lg-dishwasher-ie": {
+      "title": "LG Dishwasher IE: Water Inlet Error and Display Check",
+      "description": "Water inlet error — not filling with water. The dishwasher did not receive the required amount of water."
+    },
+    "lg-dryer-gas": {
+      "title": "LG Gas Dryer gAS or 9A5 Display: What It Means",
+      "description": "The gas dryer is reporting a gas supply problem. On a segmented display the word gAS can look like 9A5."
+    },
+    "maytag-washer-ol": {
+      "title": "Maytag Washer oL: How to Correct an Overloaded Wash",
+      "description": "The load is too large. Maytag uses the lower-case o and capital L for overload."
+    },
+    "kenmore-washer-ue": {
+      "title": "Kenmore 796 Front-Load Washer UE: Balance the Load",
+      "description": "The washer could not balance the load. A tangled load or a mix of heavy and light pieces can keep the drum from balancing."
+    },
+    "fisher-paykel-refrigerator-f2": {
+      "title": "Fisher & Paykel Column Refrigerator F2: Temperature Fault",
+      "description": "F2 is a temperature fault on the column refrigerator. The column refrigerator table groups F2 with temperature faults."
+    },
+    "kenmore-oven-f3": {
+      "title": "Kenmore Oven F3 on 362 Ranges: Open Sensor Circuit",
+      "description": "On a 362-series range, F3 refers to the oven temperature sensing circuit."
     }
   },
   "errorPages": {

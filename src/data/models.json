@@ -1204,9 +1204,8 @@
       "appliance": "washer",
       "name": "GE GFW550SSNWW Front-Load Washer",
       "years": "2019–present",
-      "notes": "4.8 cu ft front-loader with UltraFresh vent system. GE's E-series codes display on the front panel; drain (E64 family) codes are the most common.",
+      "notes": "GE UltraFresh front-load washer. Match the full model number and the displayed fault to its own documentation.",
       "common_codes": [
-        "E64",
         "E61",
         "E52",
         "E71"
@@ -1221,7 +1220,6 @@
       "years": "2020–present",
       "notes": "5.0 cu ft flagship with SmartDispense. Dispense-system and drain codes lead service data; the bulk dispenser adds its own fault family.",
       "common_codes": [
-        "E64",
         "E61",
         "E65",
         "E47"
@@ -1236,7 +1234,6 @@
       "years": "2019–present",
       "notes": "4.8 cu ft model one trim above the GFW550 with steam. Shares the identical E-code diagnostic set.",
       "common_codes": [
-        "E64",
         "E61",
         "E43"
       ]
@@ -1320,13 +1317,14 @@
       "brand": "ge",
       "appliance": "refrigerator",
       "name": "GE GFE26JYMFS French Door Refrigerator",
-      "years": "2019–present",
-      "notes": "25.6 cu ft French door model. The turbo-cool-era control platform reports E-codes via the temperature display; defrost faults dominate.",
+      "years": "2020–present",
+      "notes": "GE lists this 25.7 cu ft French-door refrigerator in its Owner Center. Check the model-specific troubleshooting section for the exact display or symptom.",
       "common_codes": [
         "dS",
         "1E",
         "2E"
-      ]
+      ],
+      "manual_url": "https://products.geappliances.com/appliance/gea-specs/GFE26JYMFS/support"
     },
     {
       "slug": "pvd28bynfs",
@@ -1334,13 +1332,14 @@
       "brand": "ge",
       "appliance": "refrigerator",
       "name": "GE Profile PVD28BYNFS 4-Door French Door Refrigerator",
-      "years": "2020–present",
-      "notes": "27.9 cu ft Profile flagship with door-in-door. Same diagnostic family as mainline GE fridges plus connectivity status codes.",
+      "years": "2019–present",
+      "notes": "This GE Profile 27.9 cu ft four-door refrigerator has a door-in-door compartment. The model’s Owner Center links its manual and troubleshooting information.",
       "common_codes": [
         "dS",
         "88",
         "4E"
-      ]
+      ],
+      "manual_url": "https://products.geappliances.com/appliance/gea-specs/PVD28BYNFS/support"
     },
     {
       "slug": "jb645rkss",
@@ -1785,12 +1784,13 @@
       "appliance": "dishwasher",
       "name": "KitchenAid KDTM404KPS Dishwasher",
       "years": "2020–present",
-      "notes": "Top-control model with FreeFlex third rack. Whirlpool platform — codes read as blink-pattern pairs; 7-1 heater faults stop the dry cycle.",
+      "notes": "Copy the digit following KDTM404KPS on the label. The linked KitchenAid Owner Center is for revision 0. Use the literature for the full model before interpreting an indicator or starting diagnostics.",
       "common_codes": [
         "7-1",
         "6-2",
         "1-1"
-      ]
+      ],
+      "manual_url": "https://www.kitchenaid.com/owners-center-pdp.KDTM404KPS0.html"
     },
     {
       "slug": "kdfe104hps",

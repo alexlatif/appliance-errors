@@ -285,54 +285,25 @@
       "appliance": "washer",
       "code": "4C",
       "aliases": [
-        "4E",
-        "4C2"
+        "4E"
       ],
       "meaning": "Water supply not detected",
-      "detail": "The control board monitors the flow sensor and fill timing during the intake step. If water level fails to rise adequately within an expected window, it logs 4C (older units show 4E). Unlike a drain fault, 4C fires only during filling, and unlike leak-related codes it points to inadequate incoming flow. Both hot and cold supply are checked, so a single closed valve or clogged inlet screen can trigger it before the inlet valve solenoid is ever suspect.",
+      "detail": "Start by matching every character on the display. Samsung lists the ordinary fill warning separately from warnings for switched hot and cold water connections.",
       "severity": "medium",
       "category": "water_supply",
       "causes": [
         {
-          "description": "Water supply valve partially or fully closed",
-          "frequency": 40
-        },
-        {
-          "description": "Kinked, pinched, or clogged inlet hose",
-          "frequency": 30
-        },
-        {
-          "description": "Low water pressure from home supply (below 20 psi)",
-          "frequency": 20
-        },
-        {
-          "description": "Faulty water inlet valve not opening fully",
-          "frequency": 10
+          "description": "A closed supply valve or restricted hose can prevent the washer from filling."
         }
       ],
       "fixes": [
         {
-          "title": "Check the water supply valves",
-          "description": "Locate the hot and cold water supply valves behind the washer. Turn both fully counterclockwise (open). Even a slightly closed valve can trigger a 4C error."
+          "title": "Read the entire code",
+          "description": "Photograph the display. An extra 2 changes which troubleshooting instructions apply."
         },
         {
-          "title": "Inspect the inlet hoses",
-          "description": "Pull the washer out and check both inlet hoses for kinks or bends. Straighten any kinks. Also check the mesh screens inside the hose connections — clean them if clogged with sediment.",
-          "parts": [
-            "Inlet hose screen filter"
-          ]
-        },
-        {
-          "title": "Check home water pressure",
-          "description": "Run a tap nearby. If pressure is low throughout the home, the issue is your supply, not the washer. Low pressure (below 20 psi) will trigger 4C."
-        },
-        {
-          "title": "Test and replace the water inlet valve",
-          "description": "If all above checks pass, the water inlet valve solenoid may be stuck. Test continuity with a multimeter. Replace if no continuity reading.",
-          "parts": [
-            "Samsung water inlet valve ($25–$60)"
-          ],
-          "warning": "Unplug the washer before accessing the inlet valve."
+          "title": "Check the water supply",
+          "description": "Check that the supply valves are open and the inlet hoses are connected correctly and free from visible kinks. Follow the instructions for your model before disconnecting any hose."
         }
       ],
       "diy_difficulty": "easy",
@@ -340,14 +311,30 @@
       "cost_hi": 60,
       "pro_cost_lo": 120,
       "pro_cost_hi": 200,
-      "reset_instructions": "Turn the washer off and back on. If the water supply issue is fixed, the code should clear. Alternatively, press and hold the Start/Pause button for 5 seconds to reset mid-cycle.",
+      "reset_instructions": "Samsung recommends checking the supply before resetting. Repeated resets cannot restore water flow.",
       "related_codes": [
         "HE",
         "nF"
       ],
-      "when_to_call_pro": "Call a technician if you have confirmed water supply is good (pressure OK, valves open, hoses clear) but the error persists — the control board or water inlet valve needs professional diagnosis.",
-      "models_affected": "Samsung front-load and top-load washers across most series, including models such as WF45T6000AW, WF45R6100AP, WF42H5000AW, WA50R5400AV, WA45T3200AW, WF50BG8300AV, WV60M9900AV, and WA54R7600AV",
-      "real_world_notes": "Owners commonly report 4C appearing right at the start of a cycle, often after the washer was moved and a hose got kinked, or after a plumbing shutoff was only partly reopened. Cleaning the mesh inlet screens frequently resolves it, and some report the code was a false alarm during periods of temporarily low household water pressure."
+      "when_to_call_pro": "Arrange service if the washer still fails to fill after the documented supply checks. If it continuously fills, turn off the water valves and contact support.",
+      "models_affected": "Samsung washers whose manual lists 4C or 4E for a fill fault. 4C2 and 4E2 have separate hot/cold connection guidance.",
+      "references": [
+        {
+          "name": "Samsung washer water-fill and hose connection checks",
+          "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007295/"
+        },
+        {
+          "name": "Samsung washer reset guidance, 4E and 4C example",
+          "url": "https://www.samsung.com/us/support/answer/ANS10004807/"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Is Samsung 4C2 another spelling of 4C?",
+          "a": "Samsung has separate guidance for reversed hot and cold supplies on models showing 4C2 or 4E2. Use the complete display to choose the correct check."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "samsung-washer-ue",
@@ -1501,67 +1488,50 @@
       "appliance": "washer",
       "code": "AP",
       "aliases": [],
-      "meaning": "Aqua Protection activated — flood protection triggered",
-      "detail": "The AP code fires when a float switch in the base pan detects standing water beneath the tub. The control interprets any accumulation as a potential flood, so it aborts the cycle, drains, and locks out operation until the pan is dry and the float drops. Unlike OE (drain/overflow at the tub) or DE (door lock), AP specifically reflects water pooling in the chassis base — from an external leak, a failed seal, or foam overflow — rather than a sensor or drainage timing fault.",
-      "severity": "high",
-      "category": "leak",
+      "meaning": "AP is the Wi-Fi pairing display during SmartThings setup",
+      "detail": "A compatible washer displays AP while it is ready to register in SmartThings. Seeing it after pressing Smart Control is expected. A leak or a different fault on the appliance needs its own diagnosis.",
+      "severity": "low",
+      "category": "normal",
       "causes": [
         {
-          "description": "Door seal torn or pulled away from channel",
-          "frequency": 35
-        },
-        {
-          "description": "Detergent oversudsing causing foam overflow into base",
-          "frequency": 30
-        },
-        {
-          "description": "Supply hose connection leaking at machine inlet",
-          "frequency": 20
-        },
-        {
-          "description": "Drain hose loose at pump connection",
-          "frequency": 15
+          "description": "Holding Smart Control during registration puts a compatible washer into pairing mode."
         }
       ],
       "fixes": [
         {
-          "title": "Tilt the machine to drain the base",
-          "description": "Turn off power. Carefully tilt the machine forward to drain water from the base pan. Have towels ready.",
-          "warning": "Turn off water supply and disconnect power before tilting."
+          "title": "Check what happened before AP appeared",
+          "description": "If you were adding the washer in SmartThings, leave the washer on and continue the app’s registration process."
         },
         {
-          "title": "Allow base to dry",
-          "description": "Leave machine upright with door open for several hours."
-        },
-        {
-          "title": "Inspect door seal",
-          "description": "Check the rubber door gasket for tears, pulled sections, or mold damage.",
-          "parts": [
-            "Samsung door gasket ($40–$90)"
-          ]
-        },
-        {
-          "title": "Check detergent amount",
-          "description": "Excessive suds can overflow into the base. Use HE detergent, max 1 tablespoon."
-        },
-        {
-          "title": "Check hose connections",
-          "description": "Inspect supply hose both ends, pump outlet, and drain hose connection."
+          "title": "Match the control panel",
+          "description": "Use the washer’s exact model and the SmartThings instructions for that control. If the display appeared during a different operation, record the model and the full display."
         }
       ],
-      "diy_difficulty": "moderate",
+      "diy_difficulty": "easy",
       "cost_lo": 0,
       "cost_hi": 90,
       "pro_cost_lo": 150,
       "pro_cost_hi": 380,
-      "reset_instructions": "Drain base, fix leak source, let it dry completely, then restart. The float sensor resets when the base is dry.",
+      "reset_instructions": "AP during SmartThings registration is expected. Continue with the app prompts and consult the model manual if the display remains afterward.",
       "related_codes": [
         "OE",
         "DE"
       ],
-      "when_to_call_pro": "If no visible external leak, the tub, drum bearing seal, or pump housing may have an internal leak requiring professional inspection.",
-      "models_affected": "Front-load and select top-load Samsung washers equipped with the Aqua Stop / Aqua Protection base tray and float switch, including models such as WF45T6000AW, WF45R6100AP, WF42H5000AW, and WF50BG8300AV",
-      "real_world_notes": "Owners commonly report AP appearing mid-cycle after using too much or non-HE detergent, where excess suds spill into the base and trigger the float even without a true leak. A frequent quick win is tilting the machine to drain the pan, letting it dry overnight, then cutting the detergent dose; if it recurs with no visible external leak, an internal seal or pump leak is more likely."
+      "when_to_call_pro": "Contact Samsung support if the documented pairing flow fails repeatedly or the display occurs outside that flow.",
+      "models_affected": "Samsung Wi-Fi washers that show AP after holding Smart Control in the documented pairing sequence. Consult the model manual if AP appears in another context.",
+      "references": [
+        {
+          "name": "Samsung SmartThings washer setup, Smart Control and the AP display",
+          "url": "https://www.samsung.com/au/support/home-appliances/connect-smartthings-to-your-samsung-washing-machine/"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Does AP during Samsung washer pairing mean a flood fault?",
+          "a": "On a supported Smart Control washer, AP is the Wi-Fi setup display. Use the model-specific fault guide for a separate warning or a physical leak."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "samsung-washer-fl",
@@ -5856,54 +5826,23 @@
       "appliance": "dryer",
       "code": "D80",
       "aliases": [],
-      "meaning": "Duct blockage detected — exhaust duct 80% blocked",
-      "detail": "D80 is a Flow Sense diagnostic reading, not a hard fault. LG's control board monitors airflow and back-pressure through the exhaust; when it calculates roughly 80% restriction, it displays D80 as a warning while the cycle continues. It reflects reduced airflow from accumulated lint or duct issues rather than a component failure. It differs from D90 and D95, which indicate progressively worse blockage (about 90% and 95%) and greater overheating risk.",
+      "meaning": "Flow Sense detected restricted exhaust airflow",
+      "detail": "LG places d80, d90 and d95 in its exhaust restriction guidance. The message points to the air path between the dryer and the outside outlet. It does not pinpoint a failed sensor or tell you where an obstruction sits.",
       "severity": "medium",
       "category": "airflow",
       "causes": [
         {
-          "description": "Lint buildup in exhaust duct over time",
-          "frequency": 55
-        },
-        {
-          "description": "Kinked or crushed flexible duct behind dryer",
-          "frequency": 25
-        },
-        {
-          "description": "Exterior vent cap clogged or flap stuck closed",
-          "frequency": 10
-        },
-        {
-          "description": "Duct run too long or too many 90° bends",
-          "frequency": 10
+          "description": "A dirty lint filter or a crushed or obstructed exhaust route can reduce airflow."
         }
       ],
       "fixes": [
         {
           "title": "Clean the lint filter",
-          "description": "Remove the lint filter (inside the door) and clean thoroughly. This should be done after every cycle."
+          "description": "Remove lint from the filter before the next use. If the filter is washed, allow it to dry completely before reinstalling it."
         },
         {
-          "title": "Disconnect and clean the exhaust duct",
-          "description": "Pull the dryer from the wall and disconnect the duct from the back. Use a dryer vent brush kit to clean the full length of the duct from both ends.",
-          "parts": [
-            "Dryer vent brush kit ($15–$35)"
-          ]
-        },
-        {
-          "title": "Check the exterior vent",
-          "description": "Go outside and locate the exhaust vent. Remove any lint buildup, bird nests, or debris. Ensure the flap opens freely."
-        },
-        {
-          "title": "Replace flexible duct with rigid metal",
-          "description": "Flexible foil or plastic ducts crush easily and trap lint in their ridges. Replace with smooth rigid metal duct for runs over 3 feet.",
-          "parts": [
-            "4-inch rigid metal duct ($15–$40 per section)"
-          ]
-        },
-        {
-          "title": "Recheck duct routing",
-          "description": "Maximum recommended duct run: 25 feet with no more than two 90° elbows. Reduce run length if possible."
+          "title": "Inspect the visible exhaust route",
+          "description": "Look for a crushed or kinked duct behind the dryer if it is visible without moving the appliance. Have the full route to the outside checked if the restriction persists."
         }
       ],
       "diy_difficulty": "easy",
@@ -5911,14 +5850,26 @@
       "cost_hi": 40,
       "pro_cost_lo": 80,
       "pro_cost_hi": 180,
-      "reset_instructions": "After clearing the duct, run an Air Only (no heat) cycle for 20 minutes. The D80 code will clear once the Flow Sense sensor detects adequate airflow. If it doesn't clear after a full cycle, blockage remains.",
+      "reset_instructions": "Restore airflow and follow the exact model’s instructions. A display reset alone cannot clear a physical restriction.",
       "related_codes": [
         "D90",
         "D95"
       ],
-      "when_to_call_pro": "If the duct is completely clean and the code persists, the Flow Sense sensor itself may have failed. Professional diagnosis needed.",
-      "models_affected": "LG dryers equipped with the Flow Sense duct-monitoring system, including models such as DLEX3900W, DLE3500W, DLEX4500B, DLE7150W, and DLG3601W",
-      "real_world_notes": "Owners commonly report D80 appearing partway through or at the end of a cycle, often after skipped duct cleanings, and it sometimes clears simply by emptying a full lint filter or straightening a kinked hose behind the unit. A stuck exterior vent flap or a bird nest can trigger it even when the indoor duct looks clean."
+      "when_to_call_pro": "Arrange professional vent cleaning or service if airflow remains restricted. Follow the model manual for any overheating or safety warning.",
+      "models_affected": "Vented LG dryers whose display and manual list d80, d90 or d95. Check the exact dryer model before using its display options.",
+      "references": [
+        {
+          "name": "LG dryer display guide, d80 / d90 / d95 and Flow Sense",
+          "url": "https://www.lg.com/us/support/help-library/lg-dryer-error-code-list-CT10000011-20152310891742"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Will clearing the d80 display fix a blocked vent?",
+          "a": "Clearing a display cannot remove an obstruction. Check the lint filter and visible duct, then have the full vent inspected if the warning returns."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "lg-dryer-d90",
@@ -6581,64 +6532,50 @@
       "brand": "lg",
       "appliance": "dryer",
       "code": "GAS",
-      "aliases": [],
-      "meaning": "Gas supply error — no gas detected (gas dryer models only)",
-      "detail": "On gas models, the control monitors for a confirmed flame during the ignition sequence. The igniter first glows to reach ignition temperature, then the gas valve coils open to release gas. If no flame is sensed within the allotted ignition attempts, the GAS code fires. Unlike a general heating fault, this code specifically points to the gas delivery or ignition chain — supply valve, igniter, or valve coils — rather than thermistors, thermostats, or the electric heating element.",
+      "aliases": [
+        "9A5"
+      ],
+      "meaning": "The gas dryer is reporting a gas supply problem",
+      "detail": "On a segmented display the word gAS can look like 9A5. LG describes a gas supply message. The characters alone do not establish a bad igniter, valve or control board.",
       "severity": "high",
       "category": "heating",
       "causes": [
         {
-          "description": "Gas supply valve closed",
-          "frequency": 45
-        },
-        {
-          "description": "Gas igniter failure",
-          "frequency": 30
-        },
-        {
-          "description": "Gas valve coils failure",
-          "frequency": 20
-        },
-        {
-          "description": "No gas supply to home",
-          "frequency": 5
+          "description": "The gas dryer has detected a supply issue. Its display cannot identify the cause by itself."
         }
       ],
       "fixes": [
         {
-          "title": "Check the gas supply valve",
-          "description": "Confirm the gas shutoff valve behind the dryer is fully open."
+          "title": "Match the display and appliance",
+          "description": "Record the dryer model and confirm it is a gas model. Compare the message with the matching manual."
         },
         {
-          "title": "Check home gas supply",
-          "description": "Confirm other gas appliances in the home are working."
-        },
-        {
-          "title": "Test the igniter",
-          "description": "The igniter glows orange before the gas flame lights. If it glows but no flame, the gas valve coils have failed.",
-          "parts": [
-            "LG dryer gas valve coils ($30–$60)"
-          ],
-          "warning": "Work with gas appliances only if qualified. If in doubt, call a technician."
-        },
-        {
-          "title": "Replace igniter if not glowing",
-          "description": "No glow = igniter failure.",
-          "parts": [
-            "LG dryer igniter ($30–$60)"
-          ]
+          "title": "Check installation history",
+          "description": "If the dryer was installed or moved recently, tell the installer that it displays gAS. Leave fuel connections and burner testing to qualified service."
         }
       ],
-      "diy_difficulty": "hard",
+      "diy_difficulty": "pro_only",
       "cost_lo": 30,
       "cost_hi": 60,
       "pro_cost_lo": 200,
       "pro_cost_hi": 450,
-      "reset_instructions": "Restore gas supply and restart.",
+      "reset_instructions": "Follow the model manual after a qualified installer checks the supply. Repeated resets cannot restore gas service.",
       "related_codes": [],
-      "models_affected": "LG gas dryer models only, such as the DLG3601W; electric models (DLEX/DLE series) do not display this code",
-      "when_to_call_pro": "Any gas dryer repair involving the gas valve, igniter, or burner assembly should be performed by a qualified technician if you are not experienced with gas appliances.",
-      "real_world_notes": "Owners commonly report this appearing after moving the dryer or after gas service work, when the shutoff valve was left partly closed. A frequent quick win is simply confirming the valve behind the dryer is fully open and that other gas appliances still work; if the igniter glows but no flame appears, the gas valve coils are the usual suspect."
+      "models_affected": "LG gas dryers that use the gAS / 9A5 display in the LG dryer code guide. Electric dryers require their own model’s display guide.",
+      "when_to_call_pro": "If you smell gas, leave the area and contact your gas utility from a safe location. For a recurring message without a gas smell, follow LG’s service guidance.",
+      "references": [
+        {
+          "name": "LG dryer display guide, gAS and 9A5 on gas dryers",
+          "url": "https://www.lg.com/us/support/help-library/lg-dryer-error-code-list-CT10000011-20152310891742"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Why does my LG gas dryer say 9A5?",
+          "a": "The segments can make gAS look like 9A5. On the LG models covered here the message concerns gas supply."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "lg-dryer-dh",
@@ -6875,46 +6812,22 @@
       "code": "IE",
       "aliases": [],
       "meaning": "Water inlet error — not filling with water",
-      "detail": "The IE code fires when the control board detects that the tub has not reached the expected water level within the allotted fill time. A flow sensor or pressure/level switch monitors incoming water; if fill is too slow or absent, the cycle halts to protect the pump. This is distinct from an overfill or drain fault — IE points specifically to inadequate supply reaching the tub, whether from a closed valve, kinked hose, clogged inlet screen, or a failed inlet valve solenoid.",
+      "detail": "The dishwasher did not receive the required amount of water. LG specifically distinguishes IE from E1. Check the supply before assuming the dishwasher needs an inlet valve.",
       "severity": "medium",
       "category": "water_supply",
       "causes": [
         {
-          "description": "Water supply valve under sink closed",
-          "frequency": 45
-        },
-        {
-          "description": "Inlet hose kinked",
-          "frequency": 30
-        },
-        {
-          "description": "Inlet screen blocked with sediment",
-          "frequency": 15
-        },
-        {
-          "description": "Water inlet valve failed",
-          "frequency": 10
+          "description": "A closed supply valve, a kinked hose or low supply pressure can prevent the required fill."
         }
       ],
       "fixes": [
         {
-          "title": "Check the supply valve",
-          "description": "Under the sink, confirm the dishwasher supply valve is fully open."
+          "title": "Confirm the display",
+          "description": "Read the display from left to right and record the full model number. Use the IE guide only if the characters match."
         },
         {
-          "title": "Check for kinks",
-          "description": "Trace the supply hose from valve to dishwasher for kinks."
-        },
-        {
-          "title": "Clean the inlet screen",
-          "description": "Disconnect the hose at the dishwasher inlet port and clean the mesh filter."
-        },
-        {
-          "title": "Replace inlet valve",
-          "description": "If supply is confirmed good but no fill, replace the inlet valve.",
-          "parts": [
-            "LG dishwasher inlet valve ($30–$70)"
-          ]
+          "title": "Inspect the external water supply",
+          "description": "Check that the shutoff valve is open and the visible supply hose has no sharp bend or pinch. Use the model instructions for any further inlet-filter check."
         }
       ],
       "diy_difficulty": "easy",
@@ -6922,11 +6835,23 @@
       "cost_hi": 70,
       "pro_cost_lo": 120,
       "pro_cost_hi": 230,
-      "reset_instructions": "Restore water supply and restart the cycle.",
+      "reset_instructions": "If IE returns after correcting the supply, record the display and model for service.",
       "related_codes": [],
-      "when_to_call_pro": "If supply is confirmed and still no fill, the inlet valve solenoid has failed.",
-      "models_affected": "LG dishwashers across most recent generations, including models such as LDFN4542S, LDTS5552S, and LDF5545ST",
-      "real_world_notes": "Owners commonly report IE showing up early in a cycle, often after the water was recently shut off for plumbing work and not fully reopened. A frequent quick win is simply confirming the under-sink supply valve is all the way open and straightening a hose kinked behind the unit; low household water pressure can also trigger it falsely."
+      "when_to_call_pro": "If the water supply is available and the dishwasher still reports IE, give LG service the full model number and the checks already made.",
+      "models_affected": "LG dishwashers showing IE on controls covered by the LG water inlet guide. Read the letters in order.",
+      "references": [
+        {
+          "name": "LG dishwasher no-water guide, IE display and supply checks",
+          "url": "https://www.lg.com/us/support/help-library/dishwasher-no-water-ie-error-code--20154712581272"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Is LG dishwasher IE the same as E1?",
+          "a": "No. LG identifies IE as a filling fault and explicitly asks owners to distinguish it from E1 before following the inlet checks."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "lg-dishwasher-fe",
@@ -14077,57 +14002,49 @@
       "appliance": "washer",
       "code": "E64",
       "aliases": [],
-      "meaning": "Heater open circuit — heating element has failed",
-      "detail": "The control board monitors the wash-water heating element's circuit resistance during hot, warm, and sanitize cycles. When it measures an open circuit rather than the expected 20–30 ohms, it fires E64, indicating the element has burned through, its wiring is broken, or the heater relay isn't completing the loop. Unlike E61, which points to a heater that runs but fails to reach temperature, E64 reflects a total loss of electrical continuity, so no heat is produced at all.",
+      "meaning": "The washer detected an open-door signal during a running cycle",
+      "detail": "On these washers the control monitors the door-lock switch. E64 describes a change in its signal during operation. It does not identify a heater fault on the machines covered by this guide.",
       "severity": "high",
-      "category": "heating",
+      "category": "door_lock",
       "causes": [
         {
-          "description": "Heating element burned through (open circuit)",
-          "frequency": 65
-        },
-        {
-          "description": "Heater wiring harness damaged or disconnected",
-          "frequency": 25
-        },
-        {
-          "description": "Control board heater relay failure",
-          "frequency": 10
+          "description": "The door-lock switch circuit changed state during the cycle on the models in GE guide 31-9135."
         }
       ],
       "fixes": [
         {
-          "title": "Test the heating element",
-          "description": "Disconnect the two wires from the heater. Test with a multimeter for continuity. A good heater reads approximately 20–30 ohms. Open circuit = failed heater.",
-          "parts": [
-            "Multimeter"
-          ]
+          "title": "Match the model and display",
+          "description": "Read the complete model identifier from the label and record E64 before clearing the display."
         },
         {
-          "title": "Check wiring to heater",
-          "description": "Inspect both wires leading to the heater for damage, burned insulation, or loose connections."
-        },
-        {
-          "title": "Replace the heating element",
-          "description": "The element is typically accessible from under the tub. Follow service manual for your specific model.",
-          "parts": [
-            "GE washer heating element ($40–$100)"
-          ],
-          "warning": "Unplug and fully drain the washer before accessing the heater."
+          "title": "Follow the documented restart",
+          "description": "If the door is secure and it is safe to restart, GE specifies disconnecting power for 30 seconds before retrying. Never force the door or defeat the interlock."
         }
       ],
-      "diy_difficulty": "hard",
+      "diy_difficulty": "pro_only",
       "cost_lo": 40,
       "cost_hi": 100,
       "pro_cost_lo": 200,
       "pro_cost_hi": 380,
-      "reset_instructions": "After replacing the heating element, unplug for 5 minutes and restart. The code clears after a successful heated cycle.",
+      "reset_instructions": "If it is safe to retry, disconnect power for 30 seconds before restarting. If the door can open while running, stop using the washer.",
       "related_codes": [
         "E61"
       ],
-      "when_to_call_pro": "Heating element access requires significant disassembly. Professional service is recommended if you're not experienced.",
-      "models_affected": "GE front-load washers with an internal water heating circuit, such as the GFW550SSNWW, GFW650SSNWW, and GFW850SPNRS; top-load models without a heater (e.g. GTW465ASNWW) generally do not report this code",
-      "real_world_notes": "Owners commonly report E64 appearing only on hot or sanitize cycles while cold washes run normally, which can make it easy to overlook at first. Before condemning the element, it's worth checking the two heater wires, since a loose or corroded connection sometimes triggers the same code and is a much quicker fix."
+      "when_to_call_pro": "Stop using the washer if the door can open during operation. A recurring E64 requires service to examine the door-lock circuit.",
+      "models_affected": "GE front-load WBVH6240, WCVH6260 and WHDVH626 families in GE service guide 31-9135. Other model families need their own fault table.",
+      "references": [
+        {
+          "name": "GE Technical Service Guide 31-9135, fault table on page 56",
+          "url": "https://s3.amazonaws.com/applianceservicesecretsmembership.com_manuals/GE%2C%20Camco%2C%20Hotpoint%2C%20Mofat/GE%20Frnt%20Load%20Washer%20WBVH%20-%2031-9135.pdf#page=56"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Does GE washer E64 mean I need a heater?",
+          "a": "For WBVH6240, WCVH6260 and WHDVH626, GE lists an unexpected open-door signal. The fault table does not support replacing a heater for this code."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "ge-washer-e61",
@@ -21705,56 +21622,50 @@
       "appliance": "washer",
       "code": "F7E3",
       "aliases": [],
-      "meaning": "Motor / drive system fault — basket not reaching speed",
-      "detail": "F7E3 is a motor control fault indicating the basket failed to reach or maintain the commanded speed during spin. The control board monitors motor RPM feedback and flags an error when actual speed doesn't track the target, typically because the shifter or actuator didn't engage the basket, the drive coupling is worn, or a mechanical bind stalls rotation. Unlike F7E1 (basket speed sensing) or F7E6 (drive motor tachometer), F7E3 points specifically at the drive engaging but the basket not spinning up correctly.",
+      "meaning": "The basket did not change between wash and spin as expected",
+      "detail": "The fault table distinguishes a basket shifting problem from F7E7, the separate speed fault. F7E3 alone does not establish that the motor or shifter has failed.",
       "severity": "high",
-      "category": "motor",
+      "category": "drive",
       "causes": [
         {
-          "description": "Drive coupling / shifter fault",
-          "frequency": 40
-        },
-        {
-          "description": "Motor control fault",
-          "frequency": 35
-        },
-        {
-          "description": "Mechanical bind in the drive system",
-          "frequency": 25
+          "description": "The shifter may fail to change basket engagement, or an item may bind the basket and impeller."
         }
       ],
       "fixes": [
         {
-          "title": "Check for a bind",
-          "description": "Remove the load and spin the basket by hand to feel for binding."
+          "title": "Record the code and model",
+          "description": "Wait until the basket stops and the lid unlocks normally. Note whether the fault appeared during wash or spin."
         },
         {
-          "title": "Power cycle",
-          "description": "Unplug for 1 minute."
-        },
-        {
-          "title": "Inspect and replace the drive components",
-          "description": "Inspect the shifter, coupling, and motor.",
-          "parts": [
-            "Maytag washer shift actuator ($40–$90)",
-            "Maytag washer drive motor ($120–$280)"
-          ],
-          "warning": "Unplug before servicing."
+          "title": "Check for a visible trapped item",
+          "description": "With the washer off, look for clothing caught between the impeller and basket. Leave anything that needs tools or disassembly for service."
         }
       ],
-      "diy_difficulty": "hard",
+      "diy_difficulty": "pro_only",
       "cost_lo": 40,
       "cost_hi": 280,
       "pro_cost_lo": 250,
       "pro_cost_hi": 520,
-      "reset_instructions": "Unplug 1 minute, check for a mechanical bind. Inspect the drive system if F7E3 persists.",
+      "reset_instructions": "Record F7E3 before clearing it. A repeat with the basket unobstructed warrants a shifter-system check.",
       "related_codes": [
         "F7E1",
         "F7E6"
       ],
-      "when_to_call_pro": "Drive system diagnosis is complex — professional service recommended.",
-      "models_affected": "Top-load high-efficiency Maytag washers with a shifter/split-hub drive, such as the MVWC465HW, MVW7230HW, and MVW4505MW",
-      "real_world_notes": "Owners commonly report this appearing at the start of the spin cycle, sometimes after an oversized or unbalanced load. A quick win many mention is removing the load and spinning the basket by hand to check for a bind, then power-cycling; if it clears, it may have been a one-time hang-up rather than a failed part."
+      "when_to_call_pro": "If the fault returns, give service the model and both the code and cycle stage. The technical sheet assigns the shifter and connector checks to a technician.",
+      "models_affected": "Maytag Pet Pro System top-load washers covered by W11565084 Rev B. Match the full model and technical sheet before applying this definition.",
+      "references": [
+        {
+          "name": "Maytag Pet Pro System technical manual W11565084 Rev B, fault table",
+          "url": "https://www.maytag.com/content/dam/global/documents/202212/technical-manual-w11565084-revb.pdf#page=21"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Is Maytag F7E3 the same as F7E7?",
+          "a": "On the documented top-loader F7E3 identifies a basket engagement problem. F7E7 means the drive failed to reach its target speed."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "maytag-washer-f7e6",
@@ -21822,56 +21733,50 @@
       "appliance": "washer",
       "code": "F7E7",
       "aliases": [],
-      "meaning": "Motor unable to reach target speed",
-      "detail": "F7E7 fires when the motor control board commands a spin speed but the drive motor fails to reach that RPM within the allowed window, based on tachometer or Hall-sensor feedback. It differs from other F7E faults by pointing specifically at a speed-attainment failure rather than a startup or communication problem. Common triggers are a heavy or unbalanced basket that overloads the motor, a slipping drive coupling or faulty shifter, or a failing motor control unit.",
+      "meaning": "The motor did not reach the requested speed",
+      "detail": "Maytag separates a speed fault from the F7E3 basket engagement fault. An obstruction or drive-system problem can keep the basket from reaching speed. The code alone does not select a replacement part.",
       "severity": "high",
       "category": "motor",
       "causes": [
         {
-          "description": "Overloaded or unbalanced load",
-          "frequency": 35
-        },
-        {
-          "description": "Drive coupling / shifter fault",
-          "frequency": 35
-        },
-        {
-          "description": "Motor control fault",
-          "frequency": 30
+          "description": "An obstruction or a drive problem can prevent the basket from reaching its speed target."
         }
       ],
       "fixes": [
         {
-          "title": "Redistribute the load",
-          "description": "Remove some items and rebalance, then restart."
+          "title": "Identify the cycle stage",
+          "description": "Record the full model and whether the washer stopped during wash or spin."
         },
         {
-          "title": "Power cycle",
-          "description": "Unplug for 1 minute."
-        },
-        {
-          "title": "Inspect the drive system",
-          "description": "Check the shifter, coupling, and motor if F7E7 persists.",
-          "parts": [
-            "Maytag washer shift actuator ($40–$90)",
-            "Maytag washer drive motor ($120–$280)"
-          ],
-          "warning": "Unplug before servicing."
+          "title": "Check the basket area",
+          "description": "After the basket has stopped and the lid unlocks normally, switch off the washer and look for an obvious obstruction. Leave the drive assembly in place."
         }
       ],
-      "diy_difficulty": "hard",
+      "diy_difficulty": "pro_only",
       "cost_lo": 40,
       "cost_hi": 280,
       "pro_cost_lo": 250,
       "pro_cost_hi": 520,
-      "reset_instructions": "Rebalance the load and unplug 1 minute. Inspect the drive system if F7E7 persists.",
+      "reset_instructions": "If the code returns after a visible obstruction is removed, stop and report the model and cycle stage to service.",
       "related_codes": [
         "F7E1",
         "F7E6"
       ],
-      "when_to_call_pro": "If the load is balanced and F7E7 persists, the drive system needs professional diagnosis.",
-      "models_affected": "Maytag top-load washers with an electronically controlled drive and shift actuator, including high-efficiency models such as the MVWC465HW and MVW4505MW",
-      "real_world_notes": "Owners commonly report this appearing during the spin phase, often after washing bulky or tangled items like towels or bedding. Redistributing the load and running a fresh cycle clears it in many cases; if it returns with a light, balanced load, the drive system usually needs a closer look."
+      "when_to_call_pro": "If the fault recurs, report the code and model to service for the documented drive-system checks.",
+      "models_affected": "Maytag Pet Pro System top-load washers using fault table W11565084 Rev B.",
+      "references": [
+        {
+          "name": "Maytag W11565084 Rev B, F7E7 fault table",
+          "url": "https://www.maytag.com/content/dam/global/documents/202212/technical-manual-w11565084-revb.pdf#page=21"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Does F7E7 identify a bad motor?",
+          "a": "It identifies a missed speed target. The service manual also calls for checking for an obstruction before diagnosing the drive."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "maytag-washer-f8e2",
@@ -22439,43 +22344,23 @@
       "appliance": "washer",
       "code": "oL",
       "aliases": [],
-      "meaning": "Overloaded — load too large for the basket",
-      "detail": "During load sensing and early agitation, the control monitors how freely the basket moves and how the drive motor responds. When the load is too heavy or dense for the basket to turn and balance, oL fires and the cycle pauses to protect the drive system. Excess suds can mimic this by cushioning motion, which is why it relates closely to SUD; the distinction is that oL points to physical bulk rather than detergent foam alone.",
+      "meaning": "The load is too large",
+      "detail": "Maytag uses the lower-case o and capital L for overload. A bulky or unevenly distributed load can make it hard for the washer to balance. Record the letters before choosing a fault guide.",
       "severity": "low",
       "category": "unbalanced",
       "causes": [
         {
-          "description": "Load too large for the basket",
-          "frequency": 50
-        },
-        {
-          "description": "Load bunched or tangled to one side",
-          "frequency": 25
-        },
-        {
-          "description": "Too much detergent / oversudsing",
-          "frequency": 15
-        },
-        {
-          "description": "Load-sensing fault",
-          "frequency": 10
+          "description": "An oversized or unevenly distributed load can cause oL on the documented controls."
         }
       ],
       "fixes": [
         {
-          "title": "Reduce the load",
-          "description": "Remove some items so the basket is no longer overfilled, then restart."
+          "title": "Pause and reduce the load",
+          "description": "If the cycle can be paused, use Start to pause and wait for the lid to unlock. Remove some items and spread out the rest."
         },
         {
-          "title": "Redistribute and right-size",
-          "description": "Separate tangled items and avoid washing a single bulky item alone."
-        },
-        {
-          "title": "Use HE detergent correctly",
-          "description": "Use only HE detergent and the correct dose to avoid excess suds.",
-          "parts": [
-            "HE detergent"
-          ]
+          "title": "Drain before restarting if necessary",
+          "description": "For a cancelled cycle with water remaining, use the model’s drain-only cycle. Restart with a smaller load after the basket drains."
         }
       ],
       "diy_difficulty": "easy",
@@ -22483,13 +22368,25 @@
       "cost_hi": 0,
       "pro_cost_lo": 80,
       "pro_cost_hi": 160,
-      "reset_instructions": "Remove some items to right-size the load, redistribute evenly, and restart the cycle.",
+      "reset_instructions": "Restart with a smaller, evenly distributed load after using drain-only if water remains in a cancelled cycle.",
       "related_codes": [
         "SUD"
       ],
-      "when_to_call_pro": "oL is normally a loading issue. Service is only needed if it persists with a correctly sized, balanced load.",
-      "models_affected": "Top-load HE washers, including models such as MVWC465HW, MVW7230HW, and MVW4505MW; the code is characteristic of high-efficiency top-loaders that rely on load sensing and basket movement.",
-      "real_world_notes": "Owners commonly report oL when washing bulky single items like comforters, pillows, or bunched towels, or when the drum is packed to the top. Simply removing a few items and spreading the rest evenly usually clears it on the restart."
+      "when_to_call_pro": "If oL keeps returning with ordinary, evenly distributed loads, consult the model manual and give Maytag the full model number.",
+      "models_affected": "Maytag top-load washers that show oL on the display.",
+      "references": [
+        {
+          "name": "Maytag top-load washer oL display and load correction",
+          "url": "https://producthelp.maytag.com/Laundry/Washers/Top_Load_Washer/Error_Codes_or_Flashing_Lights/Other_Error_Codes/oL_-_Error_Code"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "How should I restart after an oL message?",
+          "a": "Adjust the load before restarting. If the cycle was cancelled while there was water in the basket, Maytag recommends a drain-only cycle first."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "maytag-washer-pf",
@@ -24755,32 +24652,23 @@
       "appliance": "washer",
       "code": "UE",
       "aliases": [],
-      "meaning": "Unbalanced load (LG-platform Kenmore models)",
-      "detail": "UE is triggered when the washer's balance/vibration sensing detects that the drum is loading unevenly during the spin ramp-up. The control repeatedly slows, redistributes with water and slow rotation, then retries rather than spinning an off-center load that would strain the tub and bearings. It differs from drainage or door codes because the machine is mechanically fine — it simply can't achieve safe high-speed spin. Persistent UE across balanced loads points toward worn suspension springs, shocks, or damper wear rather than a load problem.",
+      "meaning": "The washer could not balance the load",
+      "detail": "A tangled load or a mix of heavy and light pieces can keep the drum from balancing. A very small load can also trigger UE. Check which condition applies before adding or removing laundry.",
       "severity": "low",
       "category": "balance",
       "causes": [
         {
-          "description": "Items bunched to one side",
-          "frequency": 50
-        },
-        {
-          "description": "Single large item",
-          "frequency": 30
-        },
-        {
-          "description": "Overloaded drum",
-          "frequency": 20
+          "description": "A small or tangled load can be difficult to balance, and a washer that is out of level can make the problem worse."
         }
       ],
       "fixes": [
         {
-          "title": "Redistribute laundry",
-          "description": "Open door, move items evenly around drum."
+          "title": "Inspect the stopped load",
+          "description": "Wait until the door unlocks normally. Untangle mixed items and redistribute heavy pieces."
         },
         {
-          "title": "Adjust load size",
-          "description": "Remove or add items to balance."
+          "title": "Adjust a very small load",
+          "description": "Sears suggests adding a towel or two when there are too few items to balance. Also check whether the washer stands level."
         }
       ],
       "diy_difficulty": "easy",
@@ -24788,11 +24676,23 @@
       "cost_hi": 0,
       "pro_cost_lo": 0,
       "pro_cost_hi": 150,
-      "reset_instructions": "Redistribute and press Start/Pause to resume.",
+      "reset_instructions": "Redistribute the load before resuming the cycle. If UE recurs with balanced loads, check leveling and the model’s service guidance.",
       "related_codes": [],
-      "when_to_call_pro": "If UE occurs every load, suspension springs are worn.",
-      "models_affected": "LG-platform Kenmore front-load and top-load washers, including 796 Series and Elite HE3/HE4 models; the older 110 Series (Whirlpool-built) typically does not use this code",
-      "real_world_notes": "Owners commonly report UE with single bulky items like a comforter, towel, or pair of jeans, and it often clears simply by opening the door and spreading the load out. A frequent false-alarm situation is an unlevel machine or worn suspension, so if UE appears even with well-distributed laundry, checking the feet and leveling is often the quick win before suspecting parts."
+      "when_to_call_pro": "If the washer repeatedly fails to balance suitable loads on a level floor, record the model and arrange service.",
+      "models_affected": "Kenmore front-load washers in the 796 family covered by the Sears code chart.",
+      "references": [
+        {
+          "name": "Sears PartsDirect Kenmore 796 front-load washer chart, UE",
+          "url": "https://www.searspartsdirect.com/diy/error-codes/washer-repair/1234598/kenmore-796-model-front-load-washer/0582"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Does UE always mean the washer is overloaded?",
+          "a": "A small load can also be difficult to balance. Adjust what is in the drum and check that the washer is level."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "kenmore-washer-ie",
@@ -34435,59 +34335,51 @@
       "appliance": "oven",
       "code": "F3",
       "aliases": [],
-      "meaning": "Oven temperature sensor open circuit",
-      "detail": "F3 fires when the control board reads the oven temperature sensor (RTD) circuit as open — resistance well above the expected ~1080–1100 ohms at room temperature. Without a valid reading the board can't regulate the cavity, so bake and broil are locked out. This distinguishes F3 from F4, which flags a shorted sensor, and from calibration or heating faults. The probe at the upper rear of the cavity, or its scorched harness plug, is the usual open point.",
+      "meaning": "The oven temperature sensor circuit reads open",
+      "detail": "On a 362-series range, F3 refers to the oven temperature sensing circuit. An electrically open circuit prevents a reliable sensor reading. The display alone cannot identify which part of the circuit needs service.",
       "severity": "medium",
       "category": "temperature_sensor",
       "causes": [
         {
-          "description": "Failed oven temperature sensor (open)",
-          "frequency": 60
-        },
-        {
-          "description": "Loose/burned connector behind the rear panel",
-          "frequency": 30
-        },
-        {
-          "description": "Control board input failure",
-          "frequency": 10
+          "description": "Sears identifies an open circuit in the oven temperature sensing path on these controls."
         }
       ],
       "fixes": [
         {
-          "title": "Test the sensor",
-          "description": "Breaker off; unplug the sensor and measure — about 1080–1100 ohms at room temperature, open means failed.",
-          "warning": "Disconnect power before pulling the rear panel."
+          "title": "Read the model prefix",
+          "description": "Let the oven cool and copy the model number and the exact display. Check that the model starts with 362 before applying this chart."
         },
         {
-          "title": "Inspect the connector",
-          "description": "Heat-damaged plugs behind the oven are common — repair or replace the harness plug if scorched.",
-          "parts": [
-            "High-temp sensor harness plug ($10–$20)"
-          ]
-        },
-        {
-          "title": "Replace the sensor",
-          "description": "Two screws inside the cavity, one plug behind — an easy swap.",
-          "parts": [
-            "Kenmore oven temperature sensor ($20–$50)"
-          ]
+          "title": "Record when F3 appears",
+          "description": "Tell the technician whether F3 appeared on a cold oven, while preheating or during cooking. Keep the oven off while its temperature feedback is unreliable."
         }
       ],
-      "diy_difficulty": "easy",
+      "diy_difficulty": "pro_only",
       "cost_lo": 20,
       "cost_hi": 50,
       "pro_cost_lo": 150,
       "pro_cost_hi": 280,
-      "reset_instructions": "Restore power after the swap; F3 clears when the sensor reads in range.",
+      "reset_instructions": "Record F3 before clearing the panel. A reset cannot restore an open sensor circuit.",
       "related_codes": [
         "F4",
         "F10",
         "F1"
       ],
-      "when_to_call_pro": "If a new sensor still shows F3, the control board input circuit has failed.",
-      "models_affected": "Kenmore electric and gas ranges on Frigidaire and Whirlpool platforms, including the 790 Series",
-      "real_world_notes": "Owners commonly report F3 appearing at startup or mid-preheat, sometimes after a self-clean cycle that stresses the rear connector. A frequent quick win is finding a loose or heat-browned plug behind the back panel rather than a dead sensor, though replacing the inexpensive probe often clears it for good."
+      "when_to_call_pro": "Arrange service for an F3 that remains or returns. Sensor, wiring and control tests require the range to be safely isolated.",
+      "models_affected": "Kenmore 362-series freestanding ranges in the Sears fault table. Other Kenmore prefixes and F30 or F31 displays require their own chart.",
+      "reviewed_faqs": [
+        {
+          "q": "Does Kenmore F3 identify the oven control board?",
+          "a": "The 362-series chart identifies an open sensor circuit. Further checks are needed to distinguish the sensor, wiring and control."
+        }
+      ],
+      "references": [
+        {
+          "name": "Sears PartsDirect Kenmore 362-series range fault table, F3",
+          "url": "https://www.searspartsdirect.com/diy/error-codes/range-repair/1234574-1235942arp/kenmore-362-model-freestanding-range/0582"
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "kenmore-oven-f4",
@@ -36454,59 +36346,50 @@
       "appliance": "refrigerator",
       "code": "F2",
       "aliases": [],
-      "meaning": "Fresh food compartment sensor fault",
-      "detail": "F2 fires when the control board reads the fresh-food compartment thermistor resistance outside its expected range — either open-circuit (disconnected or broken) or short-circuit (near-zero resistance). Because the board can no longer trust that sensor, it drops into a default run pattern, so cooling continues but temperatures drift from setpoint. It differs from F1, which flags the freezer or evaporator sensor, and from control-board faults where every sensor input reads abnormally. Corroded or loose connectors mimic a failed thermistor.",
+      "meaning": "F2 is a temperature fault on the column refrigerator",
+      "detail": "The column refrigerator table groups F2 with temperature faults. That grouping does not identify a failed sensor or its location. Use the full model before interpreting a code from another refrigerator family.",
       "severity": "medium",
       "category": "sensor",
       "causes": [
         {
-          "description": "Failed fresh-food thermistor",
-          "frequency": 50
-        },
-        {
-          "description": "Loose or corroded connector",
-          "frequency": 30
-        },
-        {
-          "description": "Damaged harness in the cabinet",
-          "frequency": 10
-        },
-        {
-          "description": "Control board input failure",
-          "frequency": 10
+          "description": "Fisher & Paykel groups F2 with temperature faults on column refrigerators."
         }
       ],
       "fixes": [
         {
-          "title": "Power cycle",
-          "description": "Unplug for 5 minutes and watch whether the fault returns at power-up."
+          "title": "Record the model and display",
+          "description": "Check that the unit is a column refrigerator and note whether it is cooling. Record F2 before restarting."
         },
         {
-          "title": "Test and replace the sensor",
-          "description": "Unplug the fridge and measure the compartment sensor; replace if out of spec.",
-          "parts": [
-            "Fisher & Paykel compartment sensor ($20–$45)"
-          ],
-          "warning": "Unplug the refrigerator before accessing sensors."
-        },
-        {
-          "title": "Verify temperatures after repair",
-          "description": "Give the cabinet 24 hours and confirm the fresh-food zone holds 37–40°F."
+          "title": "Follow the column refrigerator restart",
+          "description": "Fisher & Paykel instructs owners to turn the refrigerator off at its power supply, wait five minutes and turn it on again."
         }
       ],
-      "diy_difficulty": "moderate",
+      "diy_difficulty": "pro_only",
       "cost_lo": 20,
       "cost_hi": 45,
       "pro_cost_lo": 150,
       "pro_cost_hi": 320,
-      "reset_instructions": "Unplug for 5 minutes after the repair to clear the fault.",
+      "reset_instructions": "Turn the unit off at its power supply for five minutes, then restore power. Contact service if F2 remains.",
       "related_codes": [
         "F1",
         "F40"
       ],
-      "when_to_call_pro": "Persistent F2 with a good sensor means control-module diagnosis — tech territory.",
-      "models_affected": "Fisher & Paykel top-mount and bottom-mount refrigerators using the F-series fault codes, including models such as the RF170ADUSX4",
-      "real_world_notes": "Owners commonly report F2 appearing after the fridge section starts running warmer or icing unevenly, sometimes intermittently at first. A loose or moisture-corroded connector at the sensor is a frequent false trigger, so reseating the plug before ordering a part is a quick win many report resolves it."
+      "when_to_call_pro": "If F2 remains after the documented restart, book service and provide the model details.",
+      "models_affected": "Fisher & Paykel column refrigerators covered by the manufacturer’s F-code table. Other cabinet families have their own fault tables.",
+      "references": [
+        {
+          "name": "Fisher & Paykel column refrigerator F-code categories and restart",
+          "url": "https://www.fisherpaykel.com/us/support/articles/f-codes-displaying-on-column-refrigerator-ka0Jw000000Sq0UIAS/"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Does F2 identify a replacement temperature sensor?",
+          "a": "Fisher & Paykel identifies a temperature fault on the column models covered here. Its owner guidance calls for service when the fault persists."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "fisher-paykel-refrigerator-f40",
@@ -37711,54 +37594,55 @@
       "appliance": "dishwasher",
       "code": "uo",
       "aliases": [],
-      "meaning": "Vent open error — drying vent failed to close",
-      "detail": "Frigidaire dishwashers dry with a motorized vent that opens to release moist air. The 'uo' code means the control sees the vent stuck open when it should be closed — wash performance continues but drying and heat retention suffer, and the cycle flags the fault. A failed vent assembly or wax motor is the usual cause.",
+      "meaning": "The control detected that the drying vent stayed open",
+      "detail": "The display uses Uo for a vent stuck open. The same sheet assigns separate codes to a vent stuck closed and a vent fan speed fault. A vent replacement cannot be selected from Uo alone.",
       "severity": "low",
       "category": "sensor",
       "causes": [
         {
-          "description": "Vent/wax motor assembly failure",
-          "frequency": 55
-        },
-        {
-          "description": "Debris or grease jamming the vent flap",
-          "frequency": 30
-        },
-        {
-          "description": "Wiring fault to the vent assembly",
-          "frequency": 15
+          "description": "The control received an open-vent indication when it expected the vent to close."
         }
       ],
       "fixes": [
         {
-          "title": "Power-cycle",
-          "description": "Switch the breaker off for 60 seconds — if the vent was momentarily stuck, the reset clears it."
+          "title": "Record the product number",
+          "description": "Copy the full number from the door label, including the characters after FGID2466QD."
         },
         {
-          "title": "Inspect the vent",
-          "description": "Find the vent on the inner door (top corner on most models), and check the flap for grease or detergent buildup keeping it open."
-        },
-        {
-          "title": "Replace the vent assembly",
-          "description": "The vent and its wax-motor actuator replace as a unit from the inner door panel.",
-          "parts": [
-            "Frigidaire vent assembly ($25–$60)"
-          ],
-          "warning": "Switch off the breaker before removing the inner door screws."
+          "title": "Read the exact display",
+          "description": "Distinguish Uo from uC and uF. Record the cycle stage for the technician before clearing the display."
         }
       ],
-      "diy_difficulty": "moderate",
+      "diy_difficulty": "pro_only",
       "cost_lo": 0,
       "cost_hi": 60,
       "pro_cost_lo": 120,
       "pro_cost_hi": 240,
-      "reset_instructions": "Switch the breaker off for 60 seconds and run a short cycle. The code clears once the control sees the vent close properly.",
+      "reset_instructions": "Record Uo before any reset. Repeated Uo on this control requires the model-specific vent checks in the service sheet.",
       "related_codes": [
         "i20",
         "i30",
         "PF"
       ],
-      "when_to_call_pro": "The dishwasher remains usable with 'uo' showing, so there's no urgency — but if dishes come out wet and the code persists after a new vent assembly, have the control board checked."
+      "when_to_call_pro": "If Uo recurs on this control, give service the product number and sheet number. The water/service test is intended for trained personnel.",
+      "models_affected": "Frigidaire FGID2466QD0A using electronic-series service data sheet 808463501 Rev B. Match the product number before using its code table.",
+      "references": [
+        {
+          "name": "Frigidaire electronic-series service sheet, display codes",
+          "url": "https://www.partselect.com/assets/manuals/536C738F96E273287E66DB0676D32340D4CBB38D.pdf#page=1"
+        },
+        {
+          "name": "Frigidaire FGID2466QD0A parts catalog, service sheet reference",
+          "url": "https://assets.ajmadison.com/ajmadison/itemdocs/frigidaire_dishwasher_FGID2466QD_partsmanual.pdf"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Are Frigidaire Uo and uF the same fault?",
+          "a": "On sheet 808463501, Uo means the vent is stuck open. The separate uF display concerns vent fan speed."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "frigidaire-refrigerator-sy-cf",

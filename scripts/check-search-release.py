@@ -1,4 +1,5 @@
 """Verify built search surfaces before uploading to Pages."""
+import hashlib
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -49,6 +50,46 @@ class Page(HTMLParser):
             self.tag = None
 
 
+class ComparisonPage(Page):
+    """Hash reader-visible article content and search signals independently of analytics bundles."""
+    def __init__(self, html):
+        self.in_main = False
+        self.hidden = False
+        self.article = []
+        self.metadata = []
+        super().__init__(html)
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        attr = dict(attrs)
+        if tag == "main":
+            self.in_main = True
+        if tag in ("script", "style"):
+            self.hidden = True
+        if tag == "meta" and (attr.get("name") == "description" or attr.get("property", "").startswith("og:")):
+            self.metadata.append((attr.get("name") or attr.get("property"), attr.get("content")))
+        if self.in_main and tag in ("h1", "h2", "h3", "a", "img"):
+            self.article.append((tag, attr.get("href"), attr.get("alt"), attr.get("src")))
+
+    def handle_endtag(self, tag):
+        super().handle_endtag(tag)
+        if tag == "main":
+            self.in_main = False
+        if tag in ("script", "style"):
+            self.hidden = False
+
+    def handle_data(self, data):
+        super().handle_data(data)
+        if self.in_main and not self.hidden and data.strip():
+            self.article.append(" ".join(data.split()))
+
+    def fingerprint(self):
+        if not self.article:
+            raise ValueError("Comparison page has no article")
+        record = [self.titles, self.metadata, self.canonicals, self.robots, self.schemas, self.article]
+        return hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
+
+
 def canonical(page, path):
     if page.canonicals != [ORIGIN + path]:
         raise ValueError(f"{path} canonical mismatch: {page.canonicals}")
@@ -66,6 +107,10 @@ def check():
         page = Page((ROOT / path[1:] / "index.html").read_text())
         canonical(page, path)
         assert not any("noindex" in rule for rule in page.robots), path
+    controls = json.loads((Path(__file__).parent / "pilot-comparisons.json").read_text())
+    for path, expected in controls.items():
+        rendered = ComparisonPage((ROOT / path[1:] / "index.html").read_text())
+        assert rendered.fingerprint() == expected, f"Pilot comparison changed at {path}"
     titles = set()
     for path in SAMPLES:
         page = Page((ROOT / path[1:] / "index.html").read_text())

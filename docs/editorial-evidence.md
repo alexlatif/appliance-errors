@@ -53,3 +53,14 @@ Source review by Codex. The named code pages carry their model scope, owner chec
 | kenmore-oven-f3 | Kenmore 362-series freestanding ranges in the Sears fault table. Other Kenmore prefixes and F30 or F31 displays require their own chart. [Sears PartsDirect Kenmore 362-series range fault table, F3](https://www.searspartsdirect.com/diy/error-codes/range-repair/1234574-1235942arp/kenmore-362-model-freestanding-range/0582) |
 
 The Frigidaire FGID2466QD0A, Kenmore 665, KitchenAid KDTE204DSS0 and Whirlpool refrigerator diagnostic guides identify the matching document or panel before readers consider a test. LG refrigerator reset now distinguishes the OFF display. The GE PVD28BYNFS, GE GFE26JYMFS and KitchenAid KDTM404KPS guides link to their manufacturers’ model pages. Their sources appear alongside the advice.
+
+## December 9 declining-page recovery · UTC
+
+The following six previously clicked guides had at least 100 impressions in the frozen window and lost clicks. Codex checked each change against the linked sources. Track this cohort separately from the pilot.
+
+- lg-washer-ue · LG front-load washers and washer-dryer combinations covered by LG’s UE guide. Use the exact model when interpreting different lights or characters. [LG front-load washer UE guide](https://www.lg.com/us/support/help-library/lg-front-load-washer-how-to-resolve-a-ue-unbalanced-error-CT10000012-20154453962404)
+- bosch-dishwasher-e22 · Bosch dishwashers using the US E22 or E-22 fault table. Use the full E-Nr to identify the correct filter assembly. [Bosch US dishwasher fault table, E22/E-22](https://www.bosch-home.com/us/owner-support/error-codes/dishwashers/)
+- lg-dryer-d90 · Vented LG dryers that list d90 in the model display guide. [LG USA dryer error list, d80/d90/d95](https://www.lg.com/us/support/help-library/lg-dryer-error-code-list-CT10000011-20152310891742)
+- electrolux-washer-e51 · Electrolux ENV06 controls covered by diagnostic manual 599 70 32-47. Other platforms require their own alarm table. [Electrolux ENV06 diagnostic manual, E51 on page 35](https://tds.electrolux.com/others/599/703/247EN.PDF#page=35)
+- samsung/refrigerator diagnostics · On a Family Hub refrigerator, Self Check displays current and past codes. On other panels, record the display and use the model-specific code guide. Samsung advises leaving an unexplained fault visible for diagnosis. [Samsung refrigerator error codes and Family Hub Self Check](https://www.samsung.com/us/support/troubleshoot/TSG10007315/)
+- kenmore/washer diagnostics · A Kenmore vertical modular top-loader communicates saved faults through status lights. A 796 front-loader can show letter codes such as IE or UE. Identify the panel before trying a diagnostic sequence. [Sears PartsDirect vertical modular washer diagnostic light sequence](https://www.searspartsdirect.com/diy/article/how-to-display-error-codes-on-vertical-modular-washers-vmws-video)

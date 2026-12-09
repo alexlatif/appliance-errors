@@ -46,8 +46,8 @@
       "description": "F22 means the outlet temperature sensor failed. How to test the thermistor, the replacement part, and repair cost for Maytag dryers."
     },
     "electrolux-washer-e51": {
-      "title": "Electrolux Washer E51: Motor Triac Fault — Fix Guide",
-      "description": "E51 means a motor-triac short on the control board. Diagnostic steps, board repair vs replacement, and expected costs."
+      "title": "Electrolux Washer E51: Motor Control Fault on ENV06",
+      "description": "The E51 row refers to the switching component that controls motor power. The diagnostic flow distinguishes motor, wiring and control faults. It does not establish which part to replace from the display alone."
     },
     "samsung-refrigerator-85e": {
       "title": "Samsung Fridge 85E: Low Voltage Error — What to Do",
@@ -100,6 +100,18 @@
     "kenmore-oven-f3": {
       "title": "Kenmore Oven F3 on 362 Ranges: Open Sensor Circuit",
       "description": "On a 362-series range, F3 refers to the oven temperature sensing circuit."
+    },
+    "lg-washer-ue": {
+      "title": "LG Front-Load Washer UE: Check the Load and Level",
+      "description": "A load bunched on one side can prevent the washer from redistributing its weight. Both very small and oversized loads can cause UE. The code alone gives no reason to replace a suspension part."
+    },
+    "bosch-dishwasher-e22": {
+      "title": "Bosch Dishwasher E22: Check the Filter First",
+      "description": "Food debris collects in the filter. Bosch directs owners to clean it when the control shows E22. A different code, such as E24, has a different troubleshooting path."
+    },
+    "lg-dryer-d90": {
+      "title": "LG Dryer d90 Flow Sense: Exhaust Restriction Checks",
+      "description": "LG groups d90 with d80 and d95 as airflow warnings. Restriction may be near the filter, behind the dryer or along the duct to the outdoor exit. The display cannot locate the blockage."
     }
   },
   "errorPages": {

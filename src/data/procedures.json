@@ -100,14 +100,28 @@
     {
       "brand": "samsung", "appliance": "refrigerator",
       "diagnostic": {
-        "summary": "Samsung refrigerators have a self-diagnosis display test and forced-operation modes entered from the front panel buttons.",
+        "title": "Samsung Refrigerator Diagnostics: Family Hub Self Check",
+        "description": "Read a Samsung refrigerator fault on the panel or run Family Hub Self Check to find current and past codes before clearing the display.",
+        "heading": "Samsung refrigerator diagnostics for Family Hub and other displays",
+        "summary": "On a Family Hub refrigerator, Self Check displays current and past codes. On other panels, record the display and use the model-specific code guide. Samsung advises leaving an unexplained fault visible for diagnosis.",
         "steps": [
-          "Enter self-diagnosis: press and hold the top-left and top-right buttons on the display panel together for 8–12 seconds (commonly Power Freeze + Power Cool, or Freezer + Fridge depending on model) until the display blinks — any active fault codes then show on the display.",
-          "Forced Freeze / Forced Defrost: with self-diagnosis active, repeated presses of the same combination cycle through 'Fd' (forced defrost) and 'rd' (radiant defrost) modes — used to clear evaporator icing behind fan-noise and fan-code complaints.",
-          "Check the fault from the display segments: each segment of the display corresponds to a specific sensor on Samsung's segment-map (the tech sheet behind the lower front grille has the map).",
-          "Family Hub and SmartThings models report faults directly in the app."
+          "On Family Hub, open Apps, choose Fridge Manager, then open Fridge Settings. Choose Self Check and select Start. Record the resulting code list.",
+          "For a panel without Family Hub, photograph the digits, letters or flashing segments. Check the complete display against Samsung’s refrigerator error list.",
+          "If the display shows OF OF or O FF, check Cooling Off Mode in the Samsung guide. AP during SmartThings setup identifies a different status."
         ],
-        "notes": "Forced defrost ends with a beep after 20–30 minutes. Use it when the evaporator fan grinds or a fan code appears — icing is the most common root cause."
+        "notes": "Samsung advises against unplugging the refrigerator or clearing the fault display unless its instructions specifically call for it.",
+        "sources": [
+          [
+            "Samsung refrigerator error codes and Family Hub Self Check",
+            "https://www.samsung.com/us/support/troubleshoot/TSG10007315/"
+          ]
+        ],
+        "faqs": [
+          {
+            "q": "How do I see past codes on a Samsung Family Hub refrigerator?",
+            "a": "Open Fridge Manager from Apps. From Fridge Settings, select Self Check and start it to display current or past codes on supported refrigerators."
+          }
+        ]
       },
       "reset": {
         "summary": "Power-cycle at the breaker to reset the control board. The display test mode exits on its own.",
@@ -656,14 +670,32 @@
     {
       "brand": "kenmore", "appliance": "washer",
       "diagnostic": {
-        "summary": "Kenmore washers are built by Whirlpool (110-prefix) or LG (796-prefix) — identify your builder from the model prefix, then use that brand's diagnostic procedure.",
+        "title": "Kenmore Washer Diagnostics: VMW Dial or 796 Display?",
+        "description": "Identify a Kenmore vertical modular top-loader or a 796 front-loader and use the right method to read the washer’s existing fault.",
+        "heading": "Kenmore washer diagnostics by model and panel",
+        "summary": "A Kenmore vertical modular top-loader communicates saved faults through status lights. A 796 front-loader can show letter codes such as IE or UE. Identify the panel before trying a diagnostic sequence.",
         "steps": [
-          "Find the model number (door frame or rear label). The 3-digit prefix before the dot identifies the manufacturer: 110 = Whirlpool, 796 = LG, 417 = Frigidaire.",
-          "110-prefix dial models: use the Whirlpool VMW knob sequence — counterclockwise full turn, then clockwise 3, counterclockwise 1, clockwise 1; lights flash on success.",
-          "796-prefix models: use LG's procedure — codes display directly (OE, IE, LE…), and SmartDiagnosis works on equipped models.",
-          "The tech sheet location follows the builder: inside the lower front panel (front load) or under the top panel (top load)."
+          "Record the complete model and any code or light pattern already showing. The front-load 796 chart distinguishes an unbalanced load (UE) from a water inlet fault (IE).",
+          "On the vertical modular top-loader shown in the Sears guide, begin with the washer off and all indicators dark. Rotate the dial once counterclockwise, then turn three clicks right, one left and one right within about six seconds. The green status lights blink when entry succeeds.",
+          "To read saved errors on that control, follow the Sears status-light chart below. Record the complete light pattern before exiting. Use a different model’s own literature for its service sequence."
         ],
-        "notes": "Searching your error code under the builder brand (Whirlpool F21 / LG OE) finds far more documentation than searching 'Kenmore'."
+        "notes": "A flashing lid-lock light alone does not identify a failed lid lock. Use the saved fault pattern and the model-specific chart.",
+        "sources": [
+          [
+            "Sears PartsDirect vertical modular washer diagnostic light sequence",
+            "https://www.searspartsdirect.com/diy/article/how-to-display-error-codes-on-vertical-modular-washers-vmws-video"
+          ],
+          [
+            "Sears PartsDirect Kenmore 796 front-load washer code chart",
+            "https://www.searspartsdirect.com/diy/error-codes/washer-repair/1234598/kenmore-796-model-front-load-washer/0582"
+          ]
+        ],
+        "faqs": [
+          {
+            "q": "Should I use the Kenmore top-loader dial sequence on a 796 front-loader?",
+            "a": "Use the 796 front-load code table for that machine. The dial sequence shown here applies to the vertical modular top-loading control in the Sears guide."
+          }
+        ]
       },
       "reset": {
         "summary": "60-second power-cycle works across all builders.",

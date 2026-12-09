@@ -4865,43 +4865,23 @@
       "appliance": "washer",
       "code": "UE",
       "aliases": [],
-      "meaning": "Unbalanced load — cannot complete spin cycle",
-      "detail": "UE fires when the drum's balance-sensing system detects uneven weight distribution as spin speed ramps up. The control monitors motor load and drum wobble; if imbalance exceeds a safe threshold, it halts acceleration, adds water, and re-tumbles to reposition items. UE appears only after several failed redistribution attempts. It differs from mechanical fault codes because it signals a load-distribution issue rather than a motor, drainage, or sensor failure — though chronic UE can point to worn suspension components.",
+      "meaning": "The drum could not balance the load",
+      "detail": "A load bunched on one side can prevent the washer from redistributing its weight. Both very small and oversized loads can cause UE. The code alone gives no reason to replace a suspension part.",
       "severity": "low",
       "category": "balance",
       "causes": [
         {
-          "description": "Heavy items clumped to one side of the drum",
-          "frequency": 45
-        },
-        {
-          "description": "Single large item (comforter, towels) that absorbs water unevenly",
-          "frequency": 30
-        },
-        {
-          "description": "Overloaded drum",
-          "frequency": 15
-        },
-        {
-          "description": "Worn suspension springs or shock absorbers",
-          "frequency": 10
+          "description": "An uneven load or a washer standing out of level can prevent a balanced spin."
         }
       ],
       "fixes": [
         {
-          "title": "Manually redistribute the load",
-          "description": "Open the door and move items around so weight is evenly distributed around the drum."
+          "title": "Check the laundry",
+          "description": "After the drum stops and the door unlocks, separate tangled items and spread them evenly. Verify that each item is suitable for machine washing."
         },
         {
-          "title": "Adjust load size",
-          "description": "For single heavy items like rugs or comforters, add a few towels to counterbalance."
-        },
-        {
-          "title": "Check the drum suspension",
-          "description": "Grab the drum through the door and shake it gently. On a healthy machine, the drum should resist and spring back. Floppy movement means worn shock absorbers.",
-          "parts": [
-            "LG washer shock absorber set ($30–$60)"
-          ]
+          "title": "Check the installation",
+          "description": "If several ordinary loads produce UE, check that the washer sits level on a firm floor using the installation instructions for your model."
         }
       ],
       "diy_difficulty": "easy",
@@ -4909,11 +4889,23 @@
       "cost_hi": 60,
       "pro_cost_lo": 0,
       "pro_cost_hi": 180,
-      "reset_instructions": "Open the door, redistribute laundry, then press Start/Pause to resume. The error clears automatically after successful rebalancing.",
+      "reset_instructions": "Rebalance the load before restarting. A power cycle does not redistribute the laundry.",
       "related_codes": [],
-      "when_to_call_pro": "If UE occurs consistently with normal loads, the shock absorbers or spider arm (drum bearing) may need replacement.",
-      "models_affected": "Both front-load models (e.g. WM3900HWA, WM4000HBA, WM4500HBA, WM8100HVA) and top-load models (e.g. WT7300CW, WT7900HBA); the UE code appears across LG's washer lineup, though top-load and front-load balancing behavior differs slightly.",
-      "real_world_notes": "Owners commonly report UE with bulky single items like comforters, bath mats, or a lone pair of jeans that clump to one side. Redistributing the load or adding a few towels to balance usually clears it right away; if it keeps happening with normal, well-spread loads, worn shocks are often the culprit."
+      "when_to_call_pro": "If UE returns with suitable loads and a level installation, give LG the full model number and the stage at which spin stops.",
+      "models_affected": "LG front-load washers and washer-dryer combinations covered by LG’s UE guide. Use the exact model when interpreting different lights or characters.",
+      "references": [
+        {
+          "name": "LG front-load washer UE guide",
+          "url": "https://www.lg.com/us/support/help-library/lg-front-load-washer-how-to-resolve-a-ue-unbalanced-error-CT10000012-20154453962404"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Can a small load cause UE?",
+          "a": "Yes. LG says both too little and too much laundry can prevent even weight distribution."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "lg-washer-ie",
@@ -5877,51 +5869,23 @@
       "appliance": "dryer",
       "code": "D90",
       "aliases": [],
-      "meaning": "Duct blockage detected — exhaust duct 90% blocked",
-      "detail": "The D90 code is generated by LG's Flow Sense system, which uses a duct sensor to gauge restriction in the exhaust path. When the control board calculates roughly 90% blockage, it interprets airflow as dangerously low and cuts or reduces heat to avoid overheating. Unlike D80, which warns of moderate restriction while allowing continued drying, D90 signals a critical condition. It differs from a heating or thermistor fault because the trigger is airflow-based, not element-based.",
+      "meaning": "Flow Sense detected a restricted exhaust path",
+      "detail": "LG groups d90 with d80 and d95 as airflow warnings. Restriction may be near the filter, behind the dryer or along the duct to the outdoor exit. The display cannot locate the blockage.",
       "severity": "high",
       "category": "airflow",
       "causes": [
         {
-          "description": "Severe lint buildup in exhaust duct",
-          "frequency": 60
-        },
-        {
-          "description": "Duct completely kinked or crushed",
-          "frequency": 20
-        },
-        {
-          "description": "Multiple blockages: lint filter + duct + exterior cap",
-          "frequency": 15
-        },
-        {
-          "description": "Duct too long or too many bends causing low flow",
-          "frequency": 5
+          "description": "Lint buildup, a crushed exhaust hose or an obstructed outdoor exit can impair airflow."
         }
       ],
       "fixes": [
         {
-          "title": "Stop using the dryer immediately",
-          "description": "A 90% blockage is a fire risk. Do not continue using the dryer until the duct is cleared.",
-          "warning": "Fire hazard — stop all drying until resolved."
+          "title": "Start at the dryer",
+          "description": "Clean the lint filter. If it is washed, let it dry fully before reinstalling it."
         },
         {
-          "title": "Deep-clean the entire duct system",
-          "description": "Clean the lint filter, the full length of the exhaust duct, the connection point at the dryer, and the exterior vent cap. Use a professional-length dryer vent brush.",
-          "parts": [
-            "Professional dryer vent brush kit ($20–$50)"
-          ]
-        },
-        {
-          "title": "Check for duct damage",
-          "description": "If the duct is made of flexible plastic or foil, it may have crushed inside a wall. Replace with rigid metal duct. Consider hiring a duct cleaning service for in-wall runs.",
-          "parts": [
-            "Rigid metal duct sections ($15–$40 each)"
-          ]
-        },
-        {
-          "title": "Test airflow manually",
-          "description": "After cleaning, hold your hand at the exterior vent while the dryer runs on Air Only. You should feel strong airflow."
+          "title": "Inspect the accessible exhaust path",
+          "description": "Look for obvious kinks or crushing where the exhaust duct is visible. If the run is inaccessible, arrange a professional vent inspection."
         }
       ],
       "diy_difficulty": "easy",
@@ -5929,14 +5893,26 @@
       "cost_hi": 50,
       "pro_cost_lo": 100,
       "pro_cost_hi": 220,
-      "reset_instructions": "After completely clearing all blockages, run the dryer on Air Only for 20–30 minutes. The D90 code will clear once adequate airflow is confirmed.",
+      "reset_instructions": "Clearing a warning cannot clean the vent. Follow the model guide after the exhaust path has been checked.",
       "related_codes": [
         "D80",
         "D95"
       ],
-      "when_to_call_pro": "If duct cleaning doesn't clear the code, the Flow Sense sensor may have failed, or you may need a professional duct cleaning service for complex wall-routed duct runs.",
-      "models_affected": "LG dryers equipped with the Flow Sense duct-monitoring system, including models such as DLEX3900W, DLE3500W, DLEX4500B, DLE7150W, and DLG3601W",
-      "real_world_notes": "Owners commonly report D90 appearing gradually after months of skipped duct cleaning, often alongside longer cycles and hot, damp laundry. A clogged lint filter, a snow- or debris-blocked exterior vent cap, or a crushed flexible duct behind the dryer can falsely inflate the reading. The frequent quick win is a full duct-to-cap cleaning, after which an Air Only run clears the code."
+      "when_to_call_pro": "Arrange vent cleaning or LG service if d90 returns once the filter and accessible duct are clear.",
+      "models_affected": "Vented LG dryers that list d90 in the model display guide.",
+      "references": [
+        {
+          "name": "LG USA dryer error list, d80/d90/d95",
+          "url": "https://www.lg.com/us/support/help-library/lg-dryer-error-code-list-CT10000011-20152310891742"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Does d90 locate the blockage?",
+          "a": "No. It indicates restricted airflow along the exhaust route. The filter and the full route to the outdoors need consideration."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "lg-dryer-d95",
@@ -25722,62 +25698,50 @@
       "appliance": "washer",
       "code": "E51",
       "aliases": [],
-      "meaning": "Drive motor triac short-circuit on the control board",
-      "detail": "E51 fires when the control board detects that the triac switching power to the drive motor has failed shorted (closed), leaving the board unable to stop or modulate current to the motor. The board typically halts operation to protect itself, so the drum may not spin. Unlike E52 or E53, which point to motor tachometer or feedback signal faults, E51 indicates a hardware short in the board's motor-drive circuit, often triggered by a shorted motor winding, wiring fault, or surge.",
+      "meaning": "The motor power triac protection has operated",
+      "detail": "The E51 row refers to the switching component that controls motor power. The diagnostic flow distinguishes motor, wiring and control faults. It does not establish which part to replace from the display alone.",
       "severity": "high",
       "category": "control_board",
       "causes": [
         {
-          "description": "Drive motor triac shorted on control board",
-          "frequency": 55
-        },
-        {
-          "description": "Motor winding shorted, damaging the triac",
-          "frequency": 25
-        },
-        {
-          "description": "Wiring short to motor",
-          "frequency": 15
-        },
-        {
-          "description": "Power surge damage",
-          "frequency": 5
+          "description": "The controller detected the short-circuit condition described in the E51 diagnostic flow."
         }
       ],
       "fixes": [
         {
-          "title": "Reset the washer",
-          "description": "Unplug 10 minutes before further testing."
+          "title": "Record the model and product number",
+          "description": "Copy the product number from the appliance label along with E51. Record whether the drum was starting or already turning."
         },
         {
-          "title": "Test the drive motor",
-          "description": "Measure motor winding resistance to rule out a shorted motor that could re-damage a new board.",
-          "parts": [
-            "Multimeter"
-          ]
-        },
-        {
-          "title": "Replace the control board",
-          "description": "A shorted triac requires board replacement.",
-          "parts": [
-            "Electrolux main control board ($120–$280)"
-          ],
-          "warning": "Photograph connectors before disconnecting."
+          "title": "Arrange a model-matched diagnosis",
+          "description": "Leave the washer off if the fault recurs. Provide the product number so service can select the control platform and diagnostic flow."
         }
       ],
-      "diy_difficulty": "hard",
+      "diy_difficulty": "pro_only",
       "cost_lo": 120,
       "cost_hi": 280,
       "pro_cost_lo": 200,
       "pro_cost_hi": 450,
-      "reset_instructions": "Unplug 10 minutes. If E51 returns, the control board (and possibly the motor) needs service.",
+      "reset_instructions": "Do not repeatedly restart a washer reporting this motor-control fault.",
       "related_codes": [
         "E52",
         "E53"
       ],
-      "when_to_call_pro": "Always confirm the motor is not shorted before replacing the board, or the new board may fail too.",
-      "models_affected": "Electrolux front-load washers using the main control board with a triac-driven drive motor, including models such as EFLS627UTT and ELFW7637AT",
-      "real_world_notes": "Owners commonly report this code appearing at the start of or during the spin phase, sometimes with the drum failing to turn. Because a shorted motor can destroy a replacement board, many find it worth confirming motor winding resistance before ordering parts; a simple 10-minute unplug reset occasionally clears a one-off surge-related trip but rarely fixes a genuinely shorted triac."
+      "when_to_call_pro": "Contact Electrolux service for the electrical diagnosis in the E51 flowchart.",
+      "models_affected": "Electrolux ENV06 controls covered by diagnostic manual 599 70 32-47. Other platforms require their own alarm table.",
+      "references": [
+        {
+          "name": "Electrolux ENV06 diagnostic manual, E51 on page 35",
+          "url": "https://tds.electrolux.com/others/599/703/247EN.PDF#page=35"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Is E51 the same on every Electrolux washer?",
+          "a": "The cited definition is for the ENV06 platform in manual 599 70 32-47. Match the product number before applying it to another washer."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "electrolux-washer-e52",
@@ -37308,40 +37272,23 @@
       "appliance": "dishwasher",
       "code": "E22",
       "aliases": [],
-      "meaning": "Residual water in the sump — filter or impeller area blocked",
-      "detail": "E22 fires when the control board completes the drain step but still senses water in the sump, meaning the last of the water never reached the pump. It typically points to a clogged filter or debris blocking the impeller area rather than the pump itself failing to move water. This distinguishes it from E24 and E25, which trigger during draining from a blocked hose or restricted flow, not leftover water after the cycle ends.",
+      "meaning": "The dishwasher filter may be blocked",
+      "detail": "Food debris collects in the filter. Bosch directs owners to clean it when the control shows E22. A different code, such as E24, has a different troubleshooting path.",
       "severity": "medium",
       "category": "drainage",
       "causes": [
         {
-          "description": "Filter unit clogged with food debris",
-          "frequency": 50
-        },
-        {
-          "description": "Impeller cover area blocked (glass shards, fruit pits)",
-          "frequency": 30
-        },
-        {
-          "description": "Drain pump weak or partially jammed",
-          "frequency": 20
+          "description": "A blocked filter can restrict the normal flow of wash water."
         }
       ],
       "fixes": [
         {
-          "title": "Clean the filter unit",
-          "description": "Twist out the cylindrical filter in the tub floor, separate the coarse and fine elements, and rinse thoroughly."
+          "title": "Match the display and filter",
+          "description": "Record E22 and the model E-Nr. Locate the filter in the instructions for that model."
         },
         {
-          "title": "Clear the pump well",
-          "description": "With the filter out, sponge out the water and check the well for debris. Pop the white impeller cover (it unsnaps) and clear glass or pits around the impeller.",
-          "warning": "Glass shards collect here — wear gloves."
-        },
-        {
-          "title": "Run a hot service wash",
-          "description": "Run the hottest short program empty with dishwasher cleaner to flush grease from the sump passages.",
-          "parts": [
-            "Dishwasher cleaner ($5–$10)"
-          ]
+          "title": "Clean and reinstall the filter",
+          "description": "Following the model manual, remove the filter, wash it under running water with mild soap and a soft brush, then put it back in its operating position."
         }
       ],
       "diy_difficulty": "easy",
@@ -37349,15 +37296,27 @@
       "cost_hi": 15,
       "pro_cost_lo": 120,
       "pro_cost_hi": 230,
-      "reset_instructions": "Clean the filter and impeller area, then hold Start/Reset for 3–5 seconds to cancel and pump out, and run a short program to confirm.",
+      "reset_instructions": "If E22 remains after cleaning, follow the reset instructions for the specific dishwasher.",
       "related_codes": [
         "E24",
         "E25",
         "E15"
       ],
-      "when_to_call_pro": "If the sump is spotless and E22 continues, the drain pump is weakening — replacement is straightforward for a technician and borderline DIY.",
-      "models_affected": "Bosch dishwashers with a self-cleaning filter and cylindrical sump filter, including models such as SHEM63W55N, SHPM65Z55N, SHXM4AY55N, SHEM3AY55N, SHP878ZD5N, and SHX878ZD5N",
-      "real_world_notes": "Owners commonly report standing water in the filter well after every cycle, and the fix is frequently as simple as twisting out and rinsing a neglected filter. It can appear more often after washing dishes with heavy food debris or broken glass, and a false-seeming trigger sometimes clears once the impeller cover is popped off and cleared."
+      "when_to_call_pro": "Contact Bosch if the code persists with the filter clean and correctly installed.",
+      "models_affected": "Bosch dishwashers using the US E22 or E-22 fault table. Use the full E-Nr to identify the correct filter assembly.",
+      "references": [
+        {
+          "name": "Bosch US dishwasher fault table, E22/E-22",
+          "url": "https://www.bosch-home.com/us/owner-support/error-codes/dishwashers/"
+        }
+      ],
+      "reviewed_faqs": [
+        {
+          "q": "Does E22 mean the dishwasher needs a new pump?",
+          "a": "Bosch lists filter blockage under E22. Check and clean the filter before drawing conclusions about components."
+        }
+      ],
+      "owner_checks_only": true
     },
     {
       "id": "bosch-dishwasher-e04",

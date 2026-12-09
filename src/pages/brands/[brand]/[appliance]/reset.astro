@@ -58,6 +58,13 @@ const schemas = [
       <p class="text-gray-800 text-lg">{proc.reset.summary}</p>
     </div>
 
+    {proc.brand === 'bosch' && (proc.appliance === 'washer' || proc.appliance === 'dishwasher') && (
+      <p class="mb-6 text-sm">
+        {proc.appliance === 'washer'
+          ? <a class="text-brand-700 underline" href="/brands/bosch/dishwasher/reset/">Looking for a Bosch dishwasher reset?</a>
+          : <a class="text-brand-700 underline" href="/brands/bosch/washer/reset/">Looking for a Bosch washing machine reset?</a>}
+      </p>
+    )}
     <AdSlot placement="top" style="leaderboard" />
 
     <section class="mb-10">

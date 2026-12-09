@@ -31,6 +31,7 @@ const codes = getCodesByBrandAndAppliance(brandSlug!, appSlug!);
 const readerCode: Record<string,string> = {
   'samsung/washer':'AP', 'haier/washer':'E7', 'samsung/oven':'E-3',
   'miele/washer':'F11', 'bosch/dishwasher':'E15',
+  'ge/washer':'E64', 'maytag/washer':'F7E3', 'frigidaire/dishwasher':'UO',
 };
 const highlighted = codes.find(c => c.code.toUpperCase() === readerCode[brandSlug + '/' + appSlug]);
 // Group by severity

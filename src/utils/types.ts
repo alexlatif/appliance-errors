@@ -53,6 +53,7 @@ export interface ErrorCode {
   /** Owner-experience notes from the enrichment pipeline (Phase 2). */
   real_world_notes?: string;
   references?: { name: string; url: string }[];
+  owner_checks_only?: boolean;
   reviewed_faqs?: { q: string; a: string }[];
 }
 

@@ -12,7 +12,7 @@ import { focus } from '../../../utils/focus';
 
 interface Model {
   slug: string; model: string; brand: string; appliance: string;
-  name: string; years: string; notes: string; common_codes: string[];
+  name: string; years: string; notes: string; common_codes: string[]; manual_url?: string;
 }
 const models = (modelsData as { models: Model[] }).models;
 
@@ -38,7 +38,7 @@ const commonCodes = model.common_codes
 const otherCodes = allCodes.filter(c => !commonCodes.includes(c));
 
 const title = `${model.model} Error Codes — ${brand.name} ${appName}`;
-const description = `The ${commonCodes.length} most common error codes on the ${brand.name} ${model.model} ${appName.toLowerCase()} (${model.years}), with meanings and fixes, plus the full ${brand.name} code list.`.slice(0, 150);
+const description = `Look up ${model.model} display codes, identify your ${brand.name} ${appName.toLowerCase()} and check the model documentation before choosing a troubleshooting guide.`;
 
 const schemas = [
   breadcrumbSchema([
@@ -53,7 +53,7 @@ const schemas = [
       url: `/brands/${c.brand}/${c.appliance}/${slugifyCode(c.code)}/`,
       description: c.meaning,
     })),
-    `Most common error codes on the ${brand.name} ${model.model}`
+    `Related code guides for the ${brand.name} ${model.model}`
   ),
 ];
 ---
@@ -78,13 +78,14 @@ const schemas = [
         <span>{appType?.icon} Type: <strong>{appName}</strong></span>
       </div>
       <p class="text-gray-700">{model.notes}</p>
+      {model.manual_url && <a href={model.manual_url} class="inline-block mt-3 text-brand-700 underline">{brand.name} manuals and support for {model.model}</a>}
     </div>
 
     <AdSlot placement="top" style="leaderboard" />
 
     {commonCodes.length > 0 && (
       <section class="mb-10">
-        <h2 class="text-2xl font-bold text-gray-900 mb-4">Most Common Codes on the {model.model}</h2>
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">Code guides for the {model.model}</h2>
         <div class="grid sm:grid-cols-2 gap-3">
           {commonCodes.map(c => (
             <a href={`/brands/${c.brand}/${c.appliance}/${slugifyCode(c.code)}/`}
@@ -104,7 +105,7 @@ const schemas = [
       <section class="mb-10">
         <h2 class="text-2xl font-bold text-gray-900 mb-2">All Other {brand.name} {appName} Codes</h2>
         <p class="text-gray-500 text-sm mb-4">
-          The {model.model} can also display any of the standard {brand.name} {appName.toLowerCase()} codes:
+          This directory also includes other {brand.name} {appName.toLowerCase()} controls. Match the code to your exact model’s manual before following a guide.
         </p>
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
           {otherCodes.map(c => (

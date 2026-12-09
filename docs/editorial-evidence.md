@@ -29,3 +29,5 @@ Initial source review by Codex. Publication sign-off and live verification are r
 1. Compare every changed technical sentence and FAQ answer with the cited section.
 2. Check the same claim in rendered HTML, search metadata and JSON-LD.
 3. Record the release SHA and first verified production response. Update the comparison log for any correction to a treatment or comparison page.
+
+On December 9, 2026, Codex checked the washer-won’t-start symptom guide against the linked GE startup sequence for GTW750/685/680 and Whirlpool front-loader startup guidance. The guide now identifies which panel each step applies to and removes the generic one-minute reset.
